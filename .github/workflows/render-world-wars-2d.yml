@@ -1,0 +1,39 @@
+name: Render WWI and WWII 2D Documentary
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/world_wars_2d.py'
+      - 'inputs/world_wars_documentary.json'
+      - '.github/workflows/render-world-wars-2d.yml'
+
+jobs:
+  render-world-wars:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Install renderer dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy opencv-python-headless Pillow edge-tts
+      - name: Render animated documentary
+        run: python src/world_wars_2d.py
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-wars-ww1-ww2-2d-documentary
+          path: output/world-wars-ww1-ww2-2d-documentary.mp4
+          if-no-files-found: error
+          retention-days: 14
