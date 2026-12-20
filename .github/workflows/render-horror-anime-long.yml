@@ -1,0 +1,35 @@
+name: Render 10-12 Minute 2D Anime Horror
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/horror_long_2d.py'
+      - 'inputs/horror_long_story.json'
+      - '.github/workflows/render-horror-anime-long.yml'
+jobs:
+  render-horror-anime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy opencv-python-headless Pillow edge-tts
+      - name: Render 10-12 minute horror anime
+        run: python src/horror_long_2d.py
+      - name: Upload finished MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: horror-anime-10-12-minute
+          path: output/horror-anime-10-12-minute.mp4
+          if-no-files-found: error
+          retention-days: 14
