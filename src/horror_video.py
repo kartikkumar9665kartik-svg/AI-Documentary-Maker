@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 import edge_tts
 
 W, H, FPS = 1280, 720, 30
-OUT = "output/horror-video.mp4"
+OUT = "output/horror-30-second.mp4"
 WORK = "work/horror_video"
 
 def cmd(args):
@@ -107,10 +107,10 @@ def caption(img, text):
 
 def render(lines, voice_paths):
     os.makedirs("output",exist_ok=True)
-    durations=[max(7.5,probe(p)+2.0) for p in voice_paths]
-    # Intro and final sting bring the first prototype close to one minute.
-    intro=4.0; outro=5.0
-    total=intro+sum(durations)+outro
+    durations=[6.5 for _ in voice_paths]
+    # Fixed 30-second cut: 2s intro + four 6.5s scenes + 2s outro.
+    intro=2.0; outro=2.0
+    total=30.0
     silent=f"{WORK}/picture.mp4"
     writer=cv2.VideoWriter(silent,cv2.VideoWriter_fourcc(*"mp4v"),FPS,(W,H))
     timeline=[]
@@ -166,7 +166,7 @@ def render(lines, voice_paths):
     audio=f"{WORK}/dialogue.wav"
     cmd(["ffmpeg","-y","-f","concat","-safe","0","-i",listing,"-c","copy",audio])
     cmd(["ffmpeg","-y","-i",silent,"-i",audio,"-c:v","libx264","-preset","medium","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-shortest",OUT])
-    print(f"Rendered {OUT} ({total:.1f}s)")
+    print(f"Rendered {OUT} ({probe(OUT):.1f}s)")
 
 async def main():
     with open("inputs/horror_video.json",encoding="utf-8") as f:
