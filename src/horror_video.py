@@ -88,7 +88,7 @@ def character(img, x, y, scale, t, kind="boy", speaking=False, scared=False):
         cv2.circle(img,(int(x+ex*scale),ey),max(3,int(5*scale)),(15,15,18),-1)
     # mouth changes while speaking / fear
     mouth_h=int((8+8*abs(math.sin(t*11)))*scale) if speaking else (13*scale if scared else 4*scale)
-    cv2.ellipse(img,(int(x),int(y-98*scale)),(int(9*scale),max(2,int(mouth_h))),(0),(0),360,(35,12,18),-1)
+    cv2.ellipse(img,(int(x),int(y-98*scale)),(int(9*scale),max(2,int(mouth_h))),0,0,360,(35,12,18),-1)
     # animated arms and legs
     arm=int(phase*18*scale)
     cv2.line(img,(int(x-30*scale),int(y-55*scale)),(int(x-65*scale),int(y+arm*scale)),(skin if kind=="ghost" else cloth),max(5,int(13*scale)),cv2.LINE_AA)
