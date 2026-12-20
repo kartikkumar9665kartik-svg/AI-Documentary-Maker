@@ -59,7 +59,7 @@ async def main():
     OUT.mkdir(exist_ok=True); WORK.mkdir(parents=True,exist_ok=True)
     narration=WORK/"narration.mp3"
     print("Generating full Hindi narrator track...")
-    await edge_tts.Communicate(cfg["narration"],voice=cfg["voice"],rate="-15%",volume="+0%").save(str(narration))
+    await edge_tts.Communicate(cfg["narration"],voice=cfg["voice"],rate="+0%",volume="+0%").save(str(narration))
     total=duration(narration)
     if total<590:
         raise RuntimeError(f"Narration is only {total/60:.1f} minutes; need 10-12 minutes. Expand story before rendering.")
