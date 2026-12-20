@@ -1,0 +1,31 @@
+{
+  "language": "hi",
+  "duration_seconds": 10,
+  "fps": 30,
+  "style": "illustrated_2d_horror_animation",
+  "characters": [
+    "Rahul",
+    "Sameer",
+    "Ghost woman in white saree"
+  ],
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3.25,
+      "speaker": "Rahul",
+      "text": "समीर, इस पुराने घर में कोई रहता है क्या?"
+    },
+    {
+      "start": 3.25,
+      "end": 6.5,
+      "speaker": "Sameer",
+      "text": "राहुल... खिड़की में कोई खड़ा है!"
+    },
+    {
+      "start": 6.5,
+      "end": 10,
+      "speaker": "Ghost",
+      "text": "तुम दोनों... यहाँ से वापस नहीं जा पाओगे!"
+    }
+  ]
+}
