@@ -1,0 +1,107 @@
+{
+  "language": "hi",
+  "subtitles": true,
+  "style": "dark_history",
+  "music": {
+    "mood": "dark",
+    "volume": 0.18
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "narration": "एक ऐसा घर… जहाँ रात होते ही कोई दरवाज़ा खटखटाता है।",
+      "query": "abandoned haunted house at night",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "शहर के किनारे एक पुराना मकान था। लोग दिन में भी उसके पास जाने से डरते थे।",
+      "query": "old abandoned house exterior India",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "कहा जाता था कि कई साल पहले इस घर में रहने वाला परिवार अचानक गायब हो गया था।",
+      "query": "abandoned family house old interior",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "उसके बाद से वहाँ कोई नहीं रुका। लेकिन हर रात ऊपर वाली खिड़की में रोशनी दिखाई देती थी।",
+      "query": "haunted house glowing upstairs window night",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "एक रात राहुल ने अपने दोस्तों से कहा, आज पता लगाते हैं कि उस घर के अंदर क्या है।",
+      "query": "three young men walking night flashlight",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "तीनों ने मोबाइल की टॉर्च जलाई और जंग लगा दरवाज़ा धक्का देकर खोल दिया।",
+      "query": "rusty door abandoned house flashlight",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "अंदर घुप अंधेरा था। दीवारों पर पुरानी तस्वीरें थीं और फर्श पर धूल जमी थी।",
+      "query": "dark abandoned house interior old photographs",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "तभी ऊपर से किसी के चलने की आवाज़ आई। तीनों एक-दूसरे को देखने लगे।",
+      "query": "dark staircase abandoned house",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "राहुल ने हिम्मत करके सीढ़ियाँ चढ़ना शुरू किया। हर कदम के साथ आवाज़ और तेज़ होती गई।",
+      "query": "creepy staircase flashlight horror",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "ऊपर एक कमरा खुला था। उसके अंदर एक पुराना आईना रखा था, जिस पर कपड़ा पड़ा था।",
+      "query": "old mirror covered cloth dusty room",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "समीर ने कपड़ा हटाया। आईने में तीनों के पीछे एक चौथा चेहरा दिखाई दिया।",
+      "query": "eerie antique mirror reflection dark room",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "वे पलटकर पीछे देखने लगे, लेकिन वहाँ कोई नहीं था। तभी कमरे का दरवाज़ा अपने आप बंद हो गया।",
+      "query": "dark room door slamming horror",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "मोबाइल की टॉर्च बुझ गई। अंधेरे में किसी ने राहुल का नाम फुसफुसाया।",
+      "query": "dark hallway flashlight horror atmosphere",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "राहुल भागने लगा, मगर सीढ़ियों की जगह अब सामने वही कमरा था। जैसे घर उन्हें बाहर जाने ही नहीं दे रहा था।",
+      "query": "surreal endless hallway haunted house",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "तभी आईने पर उँगली से अपने आप शब्द उभरने लगे—तुम वापस क्यों आए?",
+      "query": "foggy mirror writing mysterious horror",
+      "motion": "zoom_in"
+    },
+    {
+      "kind": "photo",
+      "narration": "अगली सुबह घर खाली था। बस बाहर तीन मोबाइल पड़े थे… और उनकी रिकॉर्डिंग में चौथी आवाज़ आज भी सुनाई देती है।",
+      "query": "abandoned house dawn three phones on floor",
+      "motion": "zoom_in"
+    }
+  ]
+}
