@@ -1,7 +1,7 @@
 {
   "language": "hi",
   "format": "2d_cartoon_puppet_animation",
-  "target": "one_minute_sample",
+  "target": "smooth_30fps_sample",
   "dialogues": [
     {"speaker":"राहुल","text":"आज रात हम उस पुराने घर का राज़ जानकर रहेंगे।"},
     {"speaker":"समीर","text":"रुको... अंदर से किसी के रोने की आवाज़ आ रही है।"},
