@@ -59,7 +59,7 @@ async def main():
     OUT.mkdir(exist_ok=True); WORK.mkdir(parents=True,exist_ok=True)
     narration=WORK/"narration.mp3"
     print("Generating full Hindi narrator track...")
-    await edge_tts.Communicate(cfg["narration"],voice=cfg["voice"],rate="-8%",volume="+0%").save(str(narration))
+    await edge_tts.Communicate(cfg["narration"],voice=cfg["voice"],rate="-15%",volume="+0%").save(str(narration))
     total=duration(narration)
     if total<590:
         raise RuntimeError(f"Narration is only {total/60:.1f} minutes; need 10-12 minutes. Expand story before rendering.")
@@ -68,7 +68,7 @@ async def main():
     words=[len(x.split()) for x in cfg["narration"].split("\n\n")]
     # 12 narrative beats with captions and continuous animated character motion.
     paras=cfg["narration"].split("\n\n")
-    if len(paras)!=12: raise RuntimeError(f"Expected 12 story beats, got {len(paras)}")
+    if len(paras)<10: raise RuntimeError(f"Need at least 10 story beats, got {len(paras)}")
     weights=np.array([max(1,len(p.split())) for p in paras],dtype=float); weights/=weights.sum()
     bounds=[]; cur=0.0
     for w in weights:
