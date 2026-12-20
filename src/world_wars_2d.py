@@ -99,6 +99,32 @@ def draw_scene(scene, t, total, chapter):
         # brief stylized muzzle flash pulse, no graphic injury
         if int(t*2)%7 == 0:
             d.polygon([(tx+250,ty-47),(tx+300,ty-60),(tx+275,ty-30),(tx+310,ty-15),(tx+250,ty-17)], fill=(235,166,65))
+    # Cinematic battlefield FX: aircraft fly-bys, falling bombs and blast rings.
+    if phase not in ("map", "front", "paper", "headline"):
+        plane_x = int((t * 145 + 180) % (W + 260)) - 130
+        plane_y = 125 + int(16 * math.sin(t * 1.7))
+        d.polygon([(plane_x-62,plane_y),(plane_x-12,plane_y-10),
+                   (plane_x+12,plane_y-42),(plane_x+23,plane_y-42),
+                   (plane_x+18,plane_y-8),(plane_x+66,plane_y+2),
+                   (plane_x+70,plane_y+12),(plane_x+15,plane_y+10),
+                   (plane_x+4,plane_y+30),(plane_x-7,plane_y+30),
+                   (plane_x-4,plane_y+8),(plane_x-62,plane_y+8)],
+                  fill=(27,31,30))
+        cycle = (t % 8.0)
+        bomb_x = int((t * 145 + 510) % (W + 180)) - 90
+        bomb_y = int(185 + min(1.0, cycle / 3.0) * 300)
+        d.ellipse((bomb_x-4,bomb_y-10,bomb_x+4,bomb_y+10), fill=(18,20,18))
+        if cycle > 2.6:
+            blast_age = cycle - 2.6
+            radius = int(18 + blast_age * 42)
+            cx, cy = bomb_x, 505
+            d.ellipse((cx-radius,cy-radius,cx+radius,cy+radius),
+                      outline=(224,133,54), width=max(2,12-int(blast_age*2)))
+            if blast_age < 1.0:
+                d.ellipse((cx-18,cy-22,cx+18,cy+22), fill=(236,153,57))
+                d.ellipse((cx-9,cy-16,cx+9,cy+16), fill=(255,211,112))
+        if int(t * 3) % 29 == 0:
+            d.rectangle((0,0,W,H), fill=(115,74,39))
     # title / chapter card
     d.rectangle((0,0,W,78), fill=(10,14,18))
     d.text((48,18), chapter[:80], font=font(30,True), fill=(235,224,194))
@@ -108,7 +134,21 @@ def draw_scene(scene, t, total, chapter):
         d.rectangle((35,625,1245,700), fill=(8,11,13))
         lines = wrap(d, caption, font(23), 1150)[:2]
         for i,line in enumerate(lines): d.text((65,635+i*29), line, font=font(23), fill=(246,241,224))
-    return cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
+    frame = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
+    # Cinematic camera shake, subtle motion blur, film grain and vignette.
+    if phase not in ("map", "front", "paper", "headline"):
+        shake = 2 if int(t * 12) % 11 < 3 else 0
+        if shake:
+            matrix = np.float32([[1,0,shake],[0,1,-shake]])
+            frame = cv2.warpAffine(frame, matrix, (W,H), borderMode=cv2.BORDER_REFLECT)
+        if int(t * 12) % 5 == 0:
+            frame = cv2.GaussianBlur(frame, (3,3), 0.45)
+    noise = np.random.default_rng(int(t * 12) + 1945).normal(0, 2.0, (H,W,1))
+    frame = np.clip(frame.astype(np.float32) + noise, 0, 255).astype(np.uint8)
+    yy, xx = np.ogrid[:H,:W]
+    vignette = np.clip(1.0 - 0.22 * (((xx-W/2)/(W*0.72))**2 + ((yy-H/2)/(H*0.72))**2), 0.72, 1.0)
+    frame = np.clip(frame.astype(np.float32) * vignette[...,None], 0, 255).astype(np.uint8)
+    return frame
 
 async def make_voice(text, path, voice):
     await edge_tts.Communicate(text=text, voice=voice, rate="-4%", volume="+0%").save(str(path))
