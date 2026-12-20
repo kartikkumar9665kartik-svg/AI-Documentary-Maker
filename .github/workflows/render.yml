@@ -24,7 +24,7 @@ jobs:
 
       - name: Render Documentary
         run: |
-          python -m src.main --script inputs/script.json --voice inputs/voiceover.mp3
+          python -m src.main --script inputs/test_script.json --quality draft
 
       - name: Upload Video
         uses: actions/upload-artifact@v4
