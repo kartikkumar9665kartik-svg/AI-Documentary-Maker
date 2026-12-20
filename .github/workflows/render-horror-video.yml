@@ -2,6 +2,12 @@ name: Render 2D Horror Sample
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/horror_video.py'
+      - 'inputs/horror_video.json'
+      - '.github/workflows/render-horror-video.yml'
 
 jobs:
   render-horror:
