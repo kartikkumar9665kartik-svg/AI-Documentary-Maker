@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import edge_tts
 
-W, H, FPS = 1280, 720, 24
+W, H, FPS = 1280, 720, 30
 OUT = "output/horror-video.mp4"
 WORK = "work/horror_video"
 
@@ -135,12 +135,18 @@ def render(lines, voice_paths):
             local=t-start; item=lines[i]
             img=background(t,i)
             # slow camera drift and two character placements
-            shift=int(math.sin(t*.35)*18)
+            shift=math.sin(t*.35)*18
             character(img,390+shift,500,1.18,t,"rahul",item.get("speaker")=="राहुल",i in (3,5))
             character(img,590-shift,500,1.10,t,"samir",item.get("speaker")=="समीर",i in (1,3,5))
             if i>=3:
-                character(img,930,460,1.32,t,"ghost",item.get("speaker")=="भूत",True)
+                character(img,930+math.sin(local*1.5)*10,460-math.sin(local*1.8)*8,1.32,t,"ghost",item.get("speaker")=="भूत",True)
             img=caption(img,item["text"])
+        # Smooth, continuous camera push-in with a tiny horizontal drift.
+        zoom=1.0+0.012*(1.0+math.sin(t*0.42))
+        tx=math.sin(t*0.28)*3.0
+        matrix=cv2.getRotationMatrix2D((W/2,H/2),0,zoom)
+        matrix[0,2]+=tx
+        img=cv2.warpAffine(img,matrix,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
         writer.write(img)
     writer.release()
     # Join dialogue audio with pauses to match the rendered scene timing.
@@ -159,7 +165,7 @@ def render(lines, voice_paths):
             f.write("file '"+os.path.abspath(p)+"'\n")
     audio=f"{WORK}/dialogue.wav"
     cmd(["ffmpeg","-y","-f","concat","-safe","0","-i",listing,"-c","copy",audio])
-    cmd(["ffmpeg","-y","-i",silent,"-i",audio,"-c:v","libx264","-preset","ultrafast","-pix_fmt","yuv420p","-c:a","aac","-shortest",OUT])
+    cmd(["ffmpeg","-y","-i",silent,"-i",audio,"-c:v","libx264","-preset","medium","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-shortest",OUT])
     print(f"Rendered {OUT} ({total:.1f}s)")
 
 async def main():
