@@ -63,6 +63,11 @@ def lerp(a, b, e):
     return a + (b - a) * e
 
 
+def font_family_for(text):
+    """Choose a font that actually contains the script's glyphs."""
+    return "Noto Sans Devanagari" if any("\\u0900" <= ch <= "\\u097f" for ch in str(text)) else "DejaVu Sans"
+
+
 def newspaper_fallback(headline, sub=""):
     """Create a lively newspaper clipping over a colorful editorial motion-graphic backdrop."""
     pw, ph = int(C.W * 1.25), int(C.H * 1.25)
@@ -90,13 +95,13 @@ def newspaper_fallback(headline, sub=""):
     d.text((margin,int(ch*.18)), "SPECIAL ARCHIVE EDITION  •  DOCUMENTED HISTORY", font=small, fill=(65,65,65))
     top = int(ch*.29)
     d.rounded_rectangle((margin-6,top-5,cw-margin+6,top+int(ch*.24)),radius=10,fill=(255,220,45))
-    hf = fx.get_font(58*C.S,"DejaVu Sans",True)
+    hf = fx.get_font(58*C.S,font_family_for(headline),True)
     y = top+int(10*C.S)
     for line in fx.wrap_text(d,str(headline).upper(),hf,cw-2*margin-int(18*C.S))[:3]:
         d.text((margin,y),line,font=hf,fill=(18,22,28),stroke_width=1,stroke_fill=(18,22,28))
         y += int(72*C.S)
     if sub:
-        sf = fx.get_font(27*C.S,"DejaVu Sans",False)
+        sf = fx.get_font(27*C.S,font_family_for(sub),False)
         for line in fx.wrap_text(d,str(sub),sf,cw-2*margin)[:2]:
             d.text((margin,y+int(8*C.S)),line,font=sf,fill=(45,45,45))
             y += int(39*C.S)
@@ -248,7 +253,7 @@ def make_polaroid(img, label, pw, tilt):
     card.paste(Image.fromarray(cv2.cvtColor(r, cv2.COLOR_BGR2RGB)), (border, border))
     d = ImageDraw.Draw(card)
     size = pw * 0.10
-    font = fx.get_font(size, "Noto Sans Devanagari", True)
+    font = fx.get_font(size, font_family_for(label), True)
     while d.textlength(label, font=font) > w0 - 2 * border and size > 12:
         size *= 0.92
         font = fx.get_font(size, "Noto Sans Devanagari", True)
@@ -386,7 +391,7 @@ class PaperScene:
         if s.get("kind") == "document":
             d.text((m, m * 0.7), s.get("header", "OFFICIAL RECORD"), font=fx.get_font(34 * C.S, serif, True), fill=ink)
             d.line([m, m * 0.7 + 50 * C.S, PW - m, m * 0.7 + 50 * C.S], fill=ink, width=3)
-            font = fx.get_font(40 * C.S, "Noto Sans Devanagari", False)
+            font = fx.get_font(40 * C.S, font_family_for(text), False)
             lines = s.get("lines", ["..."])
             y = m * 0.7 + 90 * C.S
             blank = pil.copy()
@@ -620,13 +625,19 @@ class TitleScene:
         self.s, self.L = spec, L
 
     def prepare(self, ctx):
-        self.bg = noise_tex(int(C.H * 1.25), int(C.W * 1.25), (26, 26, 30), 9, 2.2, 0.2)
+        self.bg = noise_tex(int(C.H * 1.25), int(C.W * 1.25), (52, 88, 112), 12, 2.2, 0.12)
+        bh, bw = self.bg.shape[:2]
+        cv2.circle(self.bg, (int(bw*.78),int(bh*.28)), int(bh*.24), (24,155,220), max(3,int(8*C.S)), cv2.LINE_AA)
+        cv2.line(self.bg, (0,int(bh*.82)), (bw,int(bh*.24)), (20,120,190), max(3,int(5*C.S)), cv2.LINE_AA)
         img = get_image(self.s, ctx)
         if img is not None:
             p = fx.make_plate(img)
             self.bg = (p * 0.35).astype(np.uint8)
-        self.title = fx.text_layer(self.s.get("text", ""), 120 * C.S, (240, 240, 240), stroke=0)
-        self.sub = fx.text_layer(self.s.get("sub", ""), 54 * C.S, (200, 70, 70)) if self.s.get("sub") else None
+        title_text = self.s.get("text", "")
+        self.title = fx.text_layer(title_text, 120 * C.S, (57, 255, 20), family=font_family_for(title_text),
+                                   stroke=int(5*C.S), stroke_color=(8,18,10))
+        self.sub = fx.text_layer(self.s.get("sub", ""), 54 * C.S, (255, 255, 255),
+                                 family=font_family_for(self.s.get("sub", ""))) if self.s.get("sub") else None
 
     def frame(self, t):
         ph, pw = self.bg.shape[:2]
@@ -656,13 +667,13 @@ class Overlay:
             # The Devanagari font fallback was producing tofu/square glyphs in the video.
             # Reference-inspired bold neon-green title, with a dark outline for contrast.
             self.lay = fx.text_layer(self.o["text"], 142 * C.S, (57, 255, 20),
-                                     family="DejaVu Sans", stroke=int(8 * C.S),
+                                     family=font_family_for(self.o["text"]), stroke=int(8 * C.S),
                                      stroke_color=(8, 18, 10))
             self.sub = fx.text_layer(self.o["sub"], 54 * C.S, (255, 255, 255),
-                                     family="DejaVu Sans", stroke=int(4 * C.S)) if self.o.get("sub") else None
+                                     family=font_family_for(self.o.get("sub", "")), stroke=int(4 * C.S)) if self.o.get("sub") else None
         if self.cap:
             self.caplay = fx.text_layer(self.cap, 46 * C.S, (255, 255, 255), align="left",
-                                        family="DejaVu Sans", stroke=int(3 * C.S),
+                                        family=font_family_for(self.cap), stroke=int(3 * C.S),
                                         max_w=int(C.W * 0.5))
 
     def apply(self, f, t):
