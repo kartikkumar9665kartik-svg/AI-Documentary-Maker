@@ -4,12 +4,12 @@
   "tts_voice": "hi-IN-MadhurNeural",
   "tts_rate": "-2%",
   "subtitles": true,
-  "grade": "documentary",
+  "grade": "natural",
   "music": {
-    "mood": "dark",
+    "mood": "upbeat",
     "volume": 0.16
   },
-  "visual_style": "illustrated_2d",
+  "visual_style": "photo_cinematic",
   "scenes": [
     {
       "kind": "photo",
@@ -27,7 +27,7 @@
         "pos": "center"
       },
       "transition": "flash",
-      "illustrated_2d": true
+      "illustrated_2d": false
     },
     {
       "kind": "photo",
@@ -44,8 +44,8 @@
         "dur": 2.3,
         "pos": "center"
       },
-      "transition": "glitch",
-      "illustrated_2d": true
+      "transition": "whip",
+      "illustrated_2d": false
     },
     {
       "kind": "photo",
@@ -62,8 +62,8 @@
         "dur": 2.2,
         "pos": "center"
       },
-      "transition": "dip",
-      "illustrated_2d": true
+      "transition": "flash",
+      "illustrated_2d": false
     }
   ]
 }
