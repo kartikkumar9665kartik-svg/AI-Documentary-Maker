@@ -125,7 +125,7 @@ def newspaper_fallback(headline, sub=""):
     shadow_rgb.putalpha(shadow.getchannel("A"))
     x0,y0=(pw-paper_rgba.width)//2,(ph-paper_rgba.height)//2
     base = Image.fromarray(cv2.cvtColor(bg,cv2.COLOR_BGR2RGB)).convert("RGBA")
-    base.alpha_composite(shadow_rgb,(x0+18*C.S,y0+22*C.S))
+    base.alpha_composite(shadow_rgb,(int(x0+18*C.S),int(y0+22*C.S)))
     base.alpha_composite(paper_rgba,(x0,y0))
     return cv2.cvtColor(np.array(base.convert("RGB")),cv2.COLOR_RGB2BGR)
 
