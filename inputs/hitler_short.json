@@ -1,0 +1,95 @@
+{
+  "title": "Hitler: Ek Artist Se Tanashah Tak",
+  "language": "hi",
+  "tts_voice": "hi-IN-MadhurNeural",
+  "tts_rate": "-3%",
+  "subtitles": true,
+  "grade": "documentary",
+  "music": {
+    "mood": "dark",
+    "volume": 0.18
+  },
+  "scenes": [
+    {
+      "kind": "photo",
+      "narration": "Ek failed artist, jise art school ne reject kiya, aage chalkar duniya ke sabse bade yuddh aur lagbhag 60 lakh Yahudiyon ke narsanhar ka zimmedar bana.",
+      "queries": [
+        "empty artist canvas paintbrush dark studio historical art supplies",
+        "red paint spreading across white canvas dramatic close up"
+      ],
+      "caption": "Ek artist ka sapna, duniya ke liye tabahi"
+    },
+    {
+      "kind": "map",
+      "narration": "1889 mein Austria mein paida hua Hitler painter banna chahta tha, lekin Vienna ki art academy ne use do baar reject kar diya. Gareebi aur gussa uske andar jama hota gaya. Lekin uski nafrat ka sabab sirf rejection nahi tha; uski apni soch aur us daur ki extremist politics ne bhi ismein bada role nibhaya.",
+      "query": "historical map Austria Braunau am Inn Vienna"
+    },
+    {
+      "kind": "photo",
+      "narration": "Pehle vishwa yuddh mein woh German army mein soldier tha. Jab Germany haara, toh usne is haar ka ilzaam Yahudiyon aur doosre samoohon par daalna shuru kiya. Yeh ilzaam jhoothe the, lekin isi propaganda ne aage chal kar uski siyasat ko hawa di.",
+      "queries": [
+        "World War I German soldiers trench 1916 historical photograph",
+        "World War I western front trenches soldiers historical archive",
+        "Germany 1918 armistice soldiers returning home historical photo"
+      ]
+    },
+    {
+      "kind": "newspaper",
+      "narration": "1919 mein woh German Workers Party se juda, jo aage chalkar Nazi Party bani. 1923 mein usne sarkar palatne ki koshish ki, lekin nakaam hua aur jail gaya. Jail ke dauran usne Mein Kampf likhi, jismein usne apni extremist soch aur nafrat bhare vichaar pesh kiye.",
+      "query": "Munich Beer Hall Putsch 1923 historical photograph",
+      "headline": "1923: TAKHTAPALAT KI NAAKAM KOSHISH",
+      "sub": "Nazi movement aur Hitler ki giraftari",
+      "date": "GERMANY • 1923"
+    },
+    {
+      "kind": "photo",
+      "narration": "Phir aayi 1929 ki Great Depression. Germany mein berozgaari badh rahi thi aur log mushkil mein the. Hitler ne bade vaade kiye aur nafrat bhare propaganda ka sahara liya. 1933 mein woh Chancellor bana. 1934 tak usne apne haath mein taqat jama karke Germany ko tanashahi ki taraf dhakel diya.",
+      "queries": [
+        "Germany Great Depression unemployed people queue 1930 historical photo",
+        "Weimar Germany hyperinflation banknotes 1923 historical photograph",
+        "Nazi rally Nuremberg 1930s historical crowd photograph"
+      ]
+    },
+    {
+      "kind": "photo",
+      "narration": "Satta mein aane ke baad Yahudiyon ke adhikaar dheere-dheere chheen liye gaye. Unhe alag-thalag kiya gaya, ghettos mein dhakela gaya aur concentration camps bheja gaya. 1939 mein Nazi Germany ne Poland par hamla kiya. Britain aur France ne Germany ke khilaaf yuddh ka elaan kiya, aur doosra vishwa yuddh shuru ho gaya.",
+      "queries": [
+        "Nazi anti Jewish boycott Germany 1933 historical photo",
+        "Warsaw ghetto street historical photograph 1941",
+        "German invasion Poland 1939 archival photograph",
+        "World War II Poland 1939 refugees historical photograph"
+      ]
+    },
+    {
+      "kind": "map",
+      "narration": "Shuruaat mein Germany ki fauj ne Europe ke kai ilaakon par kabza kar liya. Lekin 1941 mein Hitler ne Soviet Union par hamla kar diya. Lambi supply lines, sakht sardi aur Soviet resistance ne German fauj ko todna shuru kiya. Stalingrad ki haar ke baad yuddh ka rukh badalne laga aur Germany ko lagataar peeche hatna pada.",
+      "query": "World War II Europe 1942 Eastern Front Stalingrad historical military map"
+    },
+    {
+      "kind": "photo",
+      "narration": "Isi daur mein Holocaust hua. Nazi Germany aur uske saathiyon ne lagbhag 60 lakh Yahudiyon ka systematic narsanhar kiya. Iske alawa Roma log, viklang log, Polish civilians, Soviet prisoners of war aur kai doosre samooh bhi Nazi zulm ke shikaar hue. Yeh itihaas ka ek bhayanak apradh tha.",
+      "queries": [
+        "Auschwitz Birkenau memorial railway tracks historical site",
+        "Holocaust memorial candles remembrance",
+        "Yad Vashem Hall of Names memorial photograph"
+      ],
+      "caption": "Holocaust • lagbhag 6,000,000 Yahudi victims"
+    },
+    {
+      "kind": "photo",
+      "narration": "1945 mein Allied faujein Berlin tak pahunch gayin. Hitler ne bunker mein apni jaan le li. Iske baad Nazi Germany ne surrender kar diya aur Europe mein yuddh khatam hua. Doosre vishwa yuddh mein duniya bhar mein military aur civilian mila kar lagbhag saat crore ya usse zyada log maare gaye.",
+      "queries": [
+        "Berlin ruins 1945 historical photograph",
+        "Reichstag Berlin destroyed 1945 archival photo",
+        "Germany surrender 1945 newspaper headline historical"
+      ]
+    },
+    {
+      "kind": "title",
+      "text": "NAFRAT KA ANJAAM",
+      "sub": "Itihaas ko yaad rakhna zaroori hai",
+      "query": "Holocaust remembrance candle memorial dark photograph",
+      "narration": "Ek insaan ki nafrat aur ek extremist regime ne poori duniya ko tabah kar diya. Isliye itihaas yaad rakhna zaroori hai, taaki propaganda, bhedbhaav aur nafrat ko pehchaan kar dobara aisi tabahi hone se roka ja sake."
+    }
+  ]
+}
