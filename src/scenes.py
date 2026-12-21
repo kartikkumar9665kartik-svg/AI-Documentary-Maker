@@ -75,6 +75,10 @@ class PhotoScene:
             else:
                 if self.s.get("sepia"):
                     img = sepia_tone(img)
+                if self.s.get("illustrated_2d"):
+                    # Painterly comic treatment; camera motion below animates each illustrated plate.
+                    img = cv2.stylization(img, sigma_s=55, sigma_r=0.38)
+                    img = cv2.detailEnhance(img, sigma_s=12, sigma_r=0.18)
                 self.plate = fx.make_plate(img)
         self.mode = self.s.get("motion", "zoom_in")
         self.zoom_amt = self.s.get("zoom_amt", 0.30)
