@@ -17,12 +17,32 @@
         "empty artist canvas paintbrush dark studio historical art supplies",
         "red paint spreading across white canvas dramatic close up"
       ],
-      "caption": "Ek artist ka sapna, duniya ke liye tabahi"
+      "caption": "EK ARTIST KA SAPNA, TABAHI KA RAASTA",
+      "overlay": {
+        "text": "NAFRAT",
+        "sub": "Ek artist se tanashah tak",
+        "at": 1.2,
+        "dur": 2.6,
+        "pos": "center"
+      }
     },
     {
-      "kind": "map",
+      "kind": "photo",
       "narration": "1889 mein Austria mein paida hua Hitler painter banna chahta tha, lekin Vienna ki art academy ne use do baar reject kar diya. Gareebi aur gussa uske andar jama hota gaya. Lekin uski nafrat ka sabab sirf rejection nahi tha; uski apni soch aur us daur ki extremist politics ne bhi ismein bada role nibhaya.",
-      "query": "historical map Austria Braunau am Inn Vienna"
+      "queries": [
+        "historical map Austria Hungary 1889 Vienna Braunau",
+        "Vienna Austria 1900 historical street photograph",
+        "Vienna Academy of Fine Arts historic building exterior",
+        "Braunau am Inn Austria old town historical photograph"
+      ],
+      "caption": "AUSTRIA • VIENNA • 1889",
+      "overlay": {
+        "text": "1889",
+        "sub": "Austria mein Hitler ka janm",
+        "at": 1.1,
+        "dur": 2.6,
+        "pos": "center"
+      }
     },
     {
       "kind": "photo",
@@ -31,7 +51,15 @@
         "World War I German soldiers trench 1916 historical photograph",
         "World War I western front trenches soldiers historical archive",
         "Germany 1918 armistice soldiers returning home historical photo"
-      ]
+      ],
+      "caption": "WORLD WAR I • GERMANY 1918",
+      "overlay": {
+        "text": "1918",
+        "sub": "Germany ki haar aur propaganda",
+        "at": 1.1,
+        "dur": 2.5,
+        "pos": "center"
+      }
     },
     {
       "kind": "newspaper",
@@ -39,7 +67,15 @@
       "query": "Munich Beer Hall Putsch 1923 historical photograph",
       "headline": "1923: TAKHTAPALAT KI NAAKAM KOSHISH",
       "sub": "Nazi movement aur Hitler ki giraftari",
-      "date": "GERMANY • 1923"
+      "date": "GERMANY • 1923",
+      "caption": "MUNICH • 1923",
+      "overlay": {
+        "text": "1923",
+        "sub": "Takhtapalat ki nakaam koshish",
+        "at": 1,
+        "dur": 2.5,
+        "pos": "center"
+      }
     },
     {
       "kind": "photo",
@@ -48,7 +84,15 @@
         "Germany Great Depression unemployed people queue 1930 historical photo",
         "Weimar Germany hyperinflation banknotes 1923 historical photograph",
         "Nazi rally Nuremberg 1930s historical crowd photograph"
-      ]
+      ],
+      "caption": "GREAT DEPRESSION • 1929",
+      "overlay": {
+        "text": "1933",
+        "sub": "Hitler bana Germany ka Chancellor",
+        "at": 1.1,
+        "dur": 2.5,
+        "pos": "center"
+      }
     },
     {
       "kind": "photo",
@@ -58,12 +102,33 @@
         "Warsaw ghetto street historical photograph 1941",
         "German invasion Poland 1939 archival photograph",
         "World War II Poland 1939 refugees historical photograph"
-      ]
+      ],
+      "caption": "POLAND • 1939",
+      "overlay": {
+        "text": "1939",
+        "sub": "Europe mein doosra vishwa yuddh",
+        "at": 1,
+        "dur": 2.5,
+        "pos": "center"
+      }
     },
     {
-      "kind": "map",
+      "kind": "photo",
       "narration": "Shuruaat mein Germany ki fauj ne Europe ke kai ilaakon par kabza kar liya. Lekin 1941 mein Hitler ne Soviet Union par hamla kar diya. Lambi supply lines, sakht sardi aur Soviet resistance ne German fauj ko todna shuru kiya. Stalingrad ki haar ke baad yuddh ka rukh badalne laga aur Germany ko lagataar peeche hatna pada.",
-      "query": "World War II Europe 1942 Eastern Front Stalingrad historical military map"
+      "queries": [
+        "World War II Eastern Front 1941 historical map",
+        "Operation Barbarossa 1941 map archival",
+        "Battle of Stalingrad 1942 1943 historical map",
+        "Eastern Front World War II 1943 map historical"
+      ],
+      "caption": "EASTERN FRONT • STALINGRAD",
+      "overlay": {
+        "text": "1942–43",
+        "sub": "Stalingrad: yuddh ka mod",
+        "at": 1.1,
+        "dur": 2.5,
+        "pos": "center"
+      }
     },
     {
       "kind": "photo",
@@ -73,7 +138,14 @@
         "Holocaust memorial candles remembrance",
         "Yad Vashem Hall of Names memorial photograph"
       ],
-      "caption": "Holocaust • lagbhag 6,000,000 Yahudi victims"
+      "caption": "HOLOCAUST • REMEMBER THE VICTIMS",
+      "overlay": {
+        "text": "6 MILLION",
+        "sub": "Yahudiyon ka systematic narsanhar",
+        "at": 1.1,
+        "dur": 2.8,
+        "pos": "center"
+      }
     },
     {
       "kind": "photo",
@@ -82,14 +154,23 @@
         "Berlin ruins 1945 historical photograph",
         "Reichstag Berlin destroyed 1945 archival photo",
         "Germany surrender 1945 newspaper headline historical"
-      ]
+      ],
+      "caption": "BERLIN • 1945",
+      "overlay": {
+        "text": "1945",
+        "sub": "Nazi Germany ka ant",
+        "at": 1.1,
+        "dur": 2.5,
+        "pos": "center"
+      }
     },
     {
       "kind": "title",
       "text": "NAFRAT KA ANJAAM",
       "sub": "Itihaas ko yaad rakhna zaroori hai",
       "query": "Holocaust remembrance candle memorial dark photograph",
-      "narration": "Ek insaan ki nafrat aur ek extremist regime ne poori duniya ko tabah kar diya. Isliye itihaas yaad rakhna zaroori hai, taaki propaganda, bhedbhaav aur nafrat ko pehchaan kar dobara aisi tabahi hone se roka ja sake."
+      "narration": "Ek insaan ki nafrat aur ek extremist regime ne poori duniya ko tabah kar diya. Isliye itihaas yaad rakhna zaroori hai, taaki propaganda, bhedbhaav aur nafrat ko pehchaan kar dobara aisi tabahi hone se roka ja sake.",
+      "caption": "HISTORY MUST NOT REPEAT"
     }
   ],
   "visual_style": "illustrated_2d"
