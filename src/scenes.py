@@ -144,8 +144,7 @@ class PhotoScene:
                 headline = self.s.get("overlay", {}).get("text") or self.s.get("caption") or self.s.get("narration", "HISTORICAL RECORD")
                 self.plate = fx.make_plate(newspaper_fallback(headline, self.s.get("overlay", {}).get("sub", "")))
             else:
-                if self.s.get("sepia"):
-                    img = sepia_tone(img)
+                # Never apply monochrome or sepia treatment: preserve natural photo colour.
                 if self.s.get("illustrated_2d"):
                     # Painterly comic treatment; camera motion below animates each illustrated plate.
                     img = cv2.stylization(img, sigma_s=55, sigma_r=0.38)
@@ -248,8 +247,7 @@ def make_polaroid(img, label, pw, tilt):
     r = cv2.resize(img, (int(iw * s) + 1, int(ih * s) + 1), interpolation=cv2.INTER_AREA)
     y0, x0 = (r.shape[0] - th) // 2, (r.shape[1] - tw) // 2
     r = r[y0:y0 + th, x0:x0 + tw]
-    gray = cv2.cvtColor(r, cv2.COLOR_BGR2GRAY)
-    r = cv2.addWeighted(r, 0.45, cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR), 0.55, 0)
+    # Keep the original full-colour photo; do not desaturate evidence-board images.
     card.paste(Image.fromarray(cv2.cvtColor(r, cv2.COLOR_BGR2RGB)), (border, border))
     d = ImageDraw.Draw(card)
     size = pw * 0.10
