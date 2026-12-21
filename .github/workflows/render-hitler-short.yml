@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'inputs/hitler_short.json'
+      - 'src/fetch_media.py'
       - '.github/workflows/render-hitler-short.yml'
   workflow_dispatch:
 
@@ -33,6 +34,14 @@ jobs:
       - name: Render 2D documentary with unique scene assets
         run: |
           python -m src.main --script inputs/hitler_short.json --out output/hitler-short-documentary.mp4 --quality draft --style dark_history.json --no-whisper
+      - name: Check downloaded historical media
+        run: |
+          IMAGE_COUNT=$(grep -c '^\\[image\\]' output/credits.txt || true)
+          echo "Downloaded licensed images: $IMAGE_COUNT"
+          if [ "$IMAGE_COUNT" -lt 8 ]; then
+            echo 'Not enough unique licensed images; refusing to publish a slideshow with repeated fallback cards.'
+            exit 1
+          fi
       - name: Upload rendered video and media credits
         uses: actions/upload-artifact@v4
         with:
