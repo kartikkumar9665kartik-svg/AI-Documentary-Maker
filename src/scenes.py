@@ -50,8 +50,11 @@ def sepia_tone(img):
 def fallback_card(text, label=""):
     """Used when no image could be found: dark textured card with the keywords typed on it."""
     pw, ph = int(C.W * 1.25), int(C.H * 1.25)
-    bg = noise_tex(ph, pw, (34, 34, 38), 10, 2, 0.15)
-    lay = fx.text_layer(text or label or "", 110 * C.S, (230, 230, 230), max_w=int(pw * 0.7))
+    bg = noise_tex(ph, pw, (48, 92, 112), 12, 2, 0.12)
+    cv2.circle(bg,(int(pw*.78),int(ph*.28)),int(ph*.23),(25,175,235),max(3,int(8*C.S)),cv2.LINE_AA)
+    cv2.line(bg,(0,int(ph*.82)),(pw,int(ph*.30)),(20,135,195),max(3,int(5*C.S)),cv2.LINE_AA)
+    lay = fx.text_layer(text or label or "", 110 * C.S, (57, 255, 20), max_w=int(pw * 0.7),
+                        family="DejaVu Sans", stroke=int(5*C.S), stroke_color=(5,20,8))
     fx.paste_rgba(bg, lay, pw // 2, ph // 2)
     return bg
 
@@ -671,9 +674,22 @@ class Overlay:
                 cy = {"center": C.H * 0.5, "top": C.H * 0.2, "bottom": C.H * 0.64}[pos]
                 sc = 1.0 + 0.18 * (1 - fx.ease((t - at) / 0.6))
                 lay = cv2.resize(self.lay, None, fx=sc, fy=sc) if abs(sc - 1) > 0.01 else self.lay
-                if pos == "center":  # darken behind for readability
-                    f[:] = (f.astype(np.float32) * (1 - 0.35 * a)).astype(np.uint8)
-                # Soft green outer glow behind the title, then the crisp title itself.
+                # Keep the source photograph bright; use a compact translucent HUD plate,
+                # not a full-frame dark wash.
+                if pos == "center":
+                    ph, pw = int(self.lay.shape[0] * 1.55), int(self.lay.shape[1] * 1.22)
+                    px, py = int(C.W/2-pw/2), int(cy-ph/2)
+                    plate = f.copy()
+                    cv2.rectangle(plate, (px, py), (px+pw, py+ph), (18, 24, 20), -1)
+                    f[:] = cv2.addWeighted(plate, 0.22*a, f, 1-0.22*a, 0)
+                    # animated neon edge rails and corner ticks
+                    rail = int(pw * fx.ease((t-at)/0.42))
+                    cv2.rectangle(f, (px,py), (px+rail,py+max(3,int(5*C.S))), (35,255,25), -1)
+                    cv2.rectangle(f, (px,py+ph-max(3,int(5*C.S))), (px+pw,py+ph), (35,255,25), -1)
+                    tick = max(8,int(30*C.S))
+                    for qx in (px,px+pw-tick):
+                        cv2.line(f,(qx,py),(qx,py+tick),(35,255,25),max(2,int(4*C.S)),cv2.LINE_AA)
+                        cv2.line(f,(qx,py+ph-tick),(qx,py+ph),(35,255,25),max(2,int(4*C.S)),cv2.LINE_AA)
                 glow_a = cv2.GaussianBlur(lay[..., 3], (0, 0), max(5, int(18 * C.S)))
                 glow = np.zeros_like(lay)
                 glow[..., 0:3] = (57, 255, 20)
@@ -684,6 +700,15 @@ class Overlay:
                 if bw > 0:
                     y = int(cy + self.lay.shape[0] / 2 - 8 * C.S)
                     cv2.rectangle(f, (C.W // 2 - bw // 2, y), (C.W // 2 + bw // 2, y + int(7 * C.S)), (20, 245, 30), -1)
+                # Floating side data bars add movement without hiding the historical image.
+                drift = int(18 * C.S * math.sin(t * 2.8))
+                for side in (-1, 1):
+                    ax = int(C.W/2 + side * C.W*0.34)
+                    ay = int(cy + drift + side*45*C.S)
+                    cv2.rectangle(f,(ax-int(95*C.S),ay-int(34*C.S)),(ax+int(95*C.S),ay+int(34*C.S)),(22,30,25),-1)
+                    cv2.rectangle(f,(ax-int(95*C.S),ay-int(34*C.S)),(ax-int(90*C.S),ay+int(34*C.S)),(35,255,25),-1)
+                    cv2.line(f,(ax-int(70*C.S),ay),(ax+int(65*C.S),ay),(70,235,65),max(1,int(2*C.S)),cv2.LINE_AA)
+                    cv2.line(f,(ax-int(70*C.S),ay+int(13*C.S)),(ax+int(30*C.S),ay+int(13*C.S)),(120,180,120),max(1,int(2*C.S)),cv2.LINE_AA)
                 if self.sub is not None:
                     fx.paste_rgba(f, self.sub, C.W / 2, cy + self.lay.shape[0] / 2 + 50 * C.S,
                                   alpha=a * fx.ease((t - at - 0.5) / 0.5))
