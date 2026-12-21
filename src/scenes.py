@@ -628,9 +628,11 @@ class Overlay:
         if self.o:
             # These overlay strings are Latin/Hinglish; use a Latin-capable font explicitly.
             # The Devanagari font fallback was producing tofu/square glyphs in the video.
-            self.lay = fx.text_layer(self.o["text"], 130 * C.S, (255, 255, 255),
-                                     family="DejaVu Sans", stroke=int(6 * C.S))
-            self.sub = fx.text_layer(self.o["sub"], 56 * C.S, (235, 235, 235),
+            # Reference-inspired bold neon-green title, with a dark outline for contrast.
+            self.lay = fx.text_layer(self.o["text"], 142 * C.S, (57, 255, 20),
+                                     family="DejaVu Sans", stroke=int(8 * C.S),
+                                     stroke_color=(8, 18, 10))
+            self.sub = fx.text_layer(self.o["sub"], 54 * C.S, (255, 255, 255),
                                      family="DejaVu Sans", stroke=int(4 * C.S)) if self.o.get("sub") else None
         if self.cap:
             self.caplay = fx.text_layer(self.cap, 46 * C.S, (255, 255, 255), align="left",
@@ -648,11 +650,17 @@ class Overlay:
                 lay = cv2.resize(self.lay, None, fx=sc, fy=sc) if abs(sc - 1) > 0.01 else self.lay
                 if pos == "center":  # darken behind for readability
                     f[:] = (f.astype(np.float32) * (1 - 0.35 * a)).astype(np.uint8)
+                # Soft green outer glow behind the title, then the crisp title itself.
+                glow_a = cv2.GaussianBlur(lay[..., 3], (0, 0), max(5, int(18 * C.S)))
+                glow = np.zeros_like(lay)
+                glow[..., 0:3] = (57, 255, 20)
+                glow[..., 3] = np.clip(glow_a.astype(np.float32) * 0.72, 0, 255).astype(np.uint8)
+                fx.paste_rgba(f, glow, C.W / 2, cy, alpha=a * 0.9)
                 fx.paste_rgba(f, lay, C.W / 2, cy, alpha=a)
-                bw = int(self.lay.shape[1] * 0.7 * fx.ease((t - at - 0.2) / 0.6))
+                bw = int(self.lay.shape[1] * 0.78 * fx.ease((t - at - 0.12) / 0.45))
                 if bw > 0:
-                    y = int(cy + self.lay.shape[0] / 2 - 10 * C.S)
-                    cv2.rectangle(f, (C.W // 2 - bw // 2, y), (C.W // 2 + bw // 2, y + int(9 * C.S)), RED, -1)
+                    y = int(cy + self.lay.shape[0] / 2 - 8 * C.S)
+                    cv2.rectangle(f, (C.W // 2 - bw // 2, y), (C.W // 2 + bw // 2, y + int(7 * C.S)), (20, 245, 30), -1)
                 if self.sub is not None:
                     fx.paste_rgba(f, self.sub, C.W / 2, cy + self.lay.shape[0] / 2 + 50 * C.S,
                                   alpha=a * fx.ease((t - at - 0.5) / 0.5))
@@ -664,7 +672,7 @@ class Overlay:
                 x2, y2 = x1 + lay.shape[1] - 20, y1 + lay.shape[0]
                 ov = f.copy()
                 cv2.rectangle(ov, (x1, y1), (x2, y2), (20, 20, 20), -1)
-                cv2.rectangle(ov, (x1, y1), (x1 + 8, y2), RED, -1)
+                cv2.rectangle(ov, (x1, y1), (x1 + 8, y2), (20, 245, 30), -1)
                 f[:] = cv2.addWeighted(ov, 0.55 * a, f, 1 - 0.55 * a, 0)
                 fx.paste_rgba(f, lay, x1 + lay.shape[1] / 2 + 10, (y1 + y2) / 2, alpha=a)
         return f
