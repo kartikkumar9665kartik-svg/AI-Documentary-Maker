@@ -3,7 +3,7 @@ L = scene length in seconds (narration time + transition overlap)."""
 import math, os, subprocess
 import numpy as np
 import cv2
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from . import config as C
 from . import fx, fetch_media as fm
 
@@ -112,7 +112,7 @@ def newspaper_fallback(headline, sub=""):
     # Tilt and shadow the paper like a floating editorial clipping.
     paper_rgba = pil.convert("RGBA").rotate(-4,expand=True,resample=Image.BICUBIC)
     shadow = Image.new("RGBA",paper_rgba.size,(0,0,0,0))
-    shadow.putalpha(paper_rgba.getchannel("A").filter(__import__("PIL").ImageFilter.GaussianBlur(18*C.S)))
+    shadow.putalpha(paper_rgba.getchannel("A").filter(ImageFilter.GaussianBlur(18*C.S)))
     shadow_rgb = Image.new("RGBA",shadow.size,(0,0,0,155))
     shadow_rgb.putalpha(shadow.getchannel("A"))
     x0,y0=(pw-paper_rgba.width)//2,(ph-paper_rgba.height)//2
