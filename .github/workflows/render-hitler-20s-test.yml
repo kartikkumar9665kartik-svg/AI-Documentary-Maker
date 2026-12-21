@@ -39,7 +39,7 @@ jobs:
         run: |
           test -s output/hitler-20s-visual-test.mp4
           ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of default=noprint_wrappers=1 output/hitler-20s-visual-test.mp4
-          IMAGE_COUNT=$(grep -c '^\\[image\\]' output/credits.txt || true)
+          IMAGE_COUNT=$(grep -c '^\[image\]' output/credits.txt || true)
           echo "Unique media entries: $IMAGE_COUNT"
           if [ "$IMAGE_COUNT" -lt 3 ]; then
             echo 'Expected at least 3 fetched image assets'

@@ -13,10 +13,11 @@
   "scenes": [
     {
       "kind": "photo",
-      "narration": "Ek artist banna chahta tha. Lekin Adolf Hitler ki nafrat ne duniya ko tabahi ki taraf dhakel diya.",
+      "narration": "Adolf Hitler artist banna chahta tha, par nafrat ne sab badal diya.",
       "queries": [
-        "Adolf Hitler young portrait historical photograph",
-        "Vienna Academy of Fine Arts historical building"
+        "Bundesarchiv Bild Adolf Hitler",
+        "Vienna Academy of Fine Arts building",
+        "Adolf Hitler 1930s portrait"
       ],
       "caption": "EK ARTIST SE TANASHAH",
       "overlay": {
@@ -30,10 +31,11 @@
     },
     {
       "kind": "photo",
-      "narration": "Pehle vishwa yuddh ke baad usne jhoothe propaganda se logon ko bhadkaya. 1933 mein woh Germany ka Chancellor bana.",
+      "narration": "1933 mein woh Germany ka Chancellor bana, propaganda ke sahare.",
       "queries": [
-        "World War I German soldiers trench archival photograph",
-        "Nazi rally Germany 1930s historical photo"
+        "Bundesarchiv Nuremberg Reichsparteitag 1936",
+        "World War I German soldiers trench",
+        "Bundesarchiv Reichstag Berlin 1933"
       ],
       "caption": "PROPAGANDA • 1933",
       "overlay": {
@@ -47,7 +49,7 @@
     },
     {
       "kind": "photo",
-      "narration": "Uske regime ne Holocaust mein lagbhag 60 lakh Yahudiyon ka narsanhar kiya. Itihaas humein nafrat ke anjaam ki yaad dilata hai.",
+      "narration": "Uske regime ne 60 lakh Yahudiyon ka narsanhar kiya. Never forget.",
       "queries": [
         "Auschwitz Birkenau memorial railway tracks",
         "Holocaust remembrance memorial candles"
