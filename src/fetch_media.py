@@ -36,17 +36,17 @@ def _search(query, video=False, limit=50):
     prefix was too restrictive and caused most valid historical searches to
     return zero results.
     """
-    base = re.sub(r"\\s+", " ", query or "").strip()
+    base = re.sub(r"\s+", " ", query or "").strip()
     variants = []
     if base:
         variants.append(base)
         # Drop generic words that often prevent Commons from finding archives.
         broad = re.sub(
-            r"\\b(historical|historically|archive|archival|photograph|photographs|photo|photos|"
-            r"historical site|close up|dramatic|dark studio)\\b",
+            r"\b(historical|historically|archive|archival|photograph|photographs|photo|photos|"
+            r"historical site|close up|dramatic|dark studio)\b",
             " ", base, flags=re.I
         )
-        broad = re.sub(r"\\s+", " ", broad).strip()
+        broad = re.sub(r"\s+", " ", broad).strip()
         if broad and broad.lower() != base.lower():
             variants.append(broad)
         # Last-resort Commons file namespace query.
