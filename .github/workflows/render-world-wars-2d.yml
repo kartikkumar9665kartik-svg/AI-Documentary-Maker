@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'src/world_wars_2d.py'
+      - 'src/download_world_wars_assets.py'
       - 'inputs/world_wars_documentary.json'
       - '.github/workflows/render-world-wars-2d.yml'
 
@@ -27,7 +28,7 @@ jobs:
       - name: Install renderer dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install numpy opencv-python-headless Pillow edge-tts
+          pip install numpy opencv-python-headless Pillow edge-tts requests
       - name: Download licensed historical photos and video clips
         run: python src/download_world_wars_assets.py
       - name: Render animated documentary
