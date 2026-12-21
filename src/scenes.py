@@ -65,7 +65,7 @@ def lerp(a, b, e):
 
 def font_family_for(text):
     """Choose a font that actually contains the script's glyphs."""
-    return "Noto Sans Devanagari" if any("\\u0900" <= ch <= "\\u097f" for ch in str(text)) else "DejaVu Sans"
+    return "Noto Sans Devanagari" if any("\u0900" <= ch <= "\u097f" for ch in str(text)) else "DejaVu Sans"
 
 
 def newspaper_fallback(headline, sub=""):
