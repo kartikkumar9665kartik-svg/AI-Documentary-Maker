@@ -1,0 +1,45 @@
+name: Render Hitler Short Documentary
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'inputs/hitler_short.json'
+      - '.github/workflows/render-hitler-short.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Render 2D documentary with unique scene assets
+        run: |
+          python -m src.main --script inputs/hitler_short.json --out output/hitler-short-documentary.mp4 --quality draft --style dark_history --no-whisper
+      - name: Upload rendered video and media credits
+        uses: actions/upload-artifact@v4
+        with:
+          name: hitler-short-documentary
+          path: |
+            output/hitler-short-documentary.mp4
+            output/credits.txt
+            output/subtitles.ass
+          if-no-files-found: error
+          retention-days: 14
