@@ -6,18 +6,17 @@
   "subtitles": true,
   "grade": "documentary",
   "music": {
-    "mood": "dark",
-    "volume": 0.18
+    "mood": "tense",
+    "volume": 0.16
   },
-  "visual_style": "illustrated_2d",
   "scenes": [
     {
       "kind": "photo",
       "narration": "Adolf Hitler artist banna chahta tha, par nafrat ne sab badal diya.",
       "queries": [
-        "Bundesarchiv Bild Adolf Hitler",
-        "Vienna Academy of Fine Arts building",
-        "Adolf Hitler 1930s portrait"
+        "Adolf Hitler young portrait 1920s historical photograph",
+        "Vienna Academy of Fine Arts building historical photograph",
+        "Adolf Hitler 1930s official portrait photograph"
       ],
       "caption": "EK ARTIST SE TANASHAH",
       "overlay": {
@@ -27,15 +26,17 @@
         "dur": 2.7,
         "pos": "center"
       },
-      "transition": "flash"
+      "transition": "flash",
+      "illustrated_2d": false,
+      "no_split": false
     },
     {
       "kind": "photo",
       "narration": "1933 mein woh Germany ka Chancellor bana, propaganda ke sahare.",
       "queries": [
-        "Bundesarchiv Nuremberg Reichsparteitag 1936",
-        "World War I German soldiers trench",
-        "Bundesarchiv Reichstag Berlin 1933"
+        "Adolf Hitler Nuremberg rally 1933 historical photograph",
+        "German Reichstag Berlin 1933 historical photograph",
+        "Nazi propaganda rally 1930s archival photograph"
       ],
       "caption": "PROPAGANDA • 1933",
       "overlay": {
@@ -45,14 +46,17 @@
         "dur": 2.7,
         "pos": "center"
       },
-      "transition": "fade"
+      "transition": "fade",
+      "illustrated_2d": false,
+      "no_split": false
     },
     {
       "kind": "photo",
       "narration": "Uske regime ne 60 lakh Yahudiyon ka narsanhar kiya. Never forget.",
       "queries": [
-        "Auschwitz Birkenau memorial railway tracks",
-        "Holocaust remembrance memorial candles"
+        "Auschwitz Birkenau railway entrance memorial photograph",
+        "Holocaust memorial shoes victims museum photograph",
+        "Auschwitz concentration camp memorial historical photograph"
       ],
       "caption": "HOLOCAUST • NEVER FORGET",
       "overlay": {
@@ -62,7 +66,9 @@
         "dur": 3,
         "pos": "center"
       },
-      "transition": "dip"
+      "transition": "dip",
+      "illustrated_2d": false,
+      "no_split": false
     }
   ]
 }
