@@ -1,0 +1,69 @@
+{
+  "title": "Neon Motion Graphics — 10 Second Test",
+  "language": "hi",
+  "tts_voice": "hi-IN-MadhurNeural",
+  "tts_rate": "-2%",
+  "subtitles": true,
+  "grade": "documentary",
+  "music": {
+    "mood": "dark",
+    "volume": 0.16
+  },
+  "visual_style": "illustrated_2d",
+  "scenes": [
+    {
+      "kind": "photo",
+      "narration": "Ek artist banna chahta tha, lekin uski soch ne itihaas badal diya.",
+      "queries": [
+        "Adolf Hitler young portrait historical photograph",
+        "Vienna Academy of Fine Arts historic building"
+      ],
+      "caption": "HISTORY • THE BEGINNING",
+      "overlay": {
+        "text": "EK ARTIST",
+        "sub": "Ek sapna… aur ek khatarnak mod",
+        "at": 0.25,
+        "dur": 2.3,
+        "pos": "center"
+      },
+      "transition": "flash",
+      "illustrated_2d": true
+    },
+    {
+      "kind": "photo",
+      "narration": "1933 mein woh Germany ki satta tak pahunch gaya.",
+      "queries": [
+        "Adolf Hitler 1933 Germany historical rally",
+        "Reichstag Berlin 1933 historical photograph"
+      ],
+      "caption": "GERMANY • 1933",
+      "overlay": {
+        "text": "1933",
+        "sub": "Satta ka naya daur",
+        "at": 0.2,
+        "dur": 2.3,
+        "pos": "center"
+      },
+      "transition": "glitch",
+      "illustrated_2d": true
+    },
+    {
+      "kind": "photo",
+      "narration": "Aur duniya ek bhayanak yuddh ki taraf badhne lagi.",
+      "queries": [
+        "World War II Europe historical soldiers archival photo",
+        "World War II destroyed city historical photograph"
+      ],
+      "caption": "THE WORLD AT WAR",
+      "overlay": {
+        "text": "WORLD WAR",
+        "sub": "Ek faisla… duniya par asar",
+        "at": 0.2,
+        "dur": 2.2,
+        "pos": "center"
+      },
+      "transition": "dip",
+      "illustrated_2d": true
+    }
+  ]
+}
