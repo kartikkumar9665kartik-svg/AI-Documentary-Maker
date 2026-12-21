@@ -5,7 +5,12 @@ The workflow installs requests before running this downloader.
 import json, re, time
 from pathlib import Path
 from urllib.parse import quote
-import requests
+try:
+    import requests
+except ImportError:
+    import subprocess, sys
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "requests"])
+    import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "inputs/world_wars_documentary.json"
