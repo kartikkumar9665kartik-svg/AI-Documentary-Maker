@@ -67,14 +67,14 @@ def newspaper_fallback(headline, sub=""):
     pil = Image.fromarray(cv2.cvtColor(paper, cv2.COLOR_BGR2RGB))
     d = ImageDraw.Draw(pil)
     margin = int(pw * 0.075)
-    mast = fx.get_font(72 * C.S, "Noto Serif Devanagari", True)
+    mast = fx.get_font(72 * C.S, "Noto Sans Devanagari", True)
     small = fx.get_font(25 * C.S, "DejaVu Sans", True)
     d.text((margin, int(ph * 0.055)), "THE HISTORY CHRONICLE", font=mast, fill=(28,30,34))
     d.line((margin, int(ph * 0.17), pw-margin, int(ph * 0.17)), fill=(45,45,45), width=max(3,int(5*C.S)))
     d.text((margin, int(ph * 0.19)), "SPECIAL ARCHIVE EDITION  •  DOCUMENTED HISTORY", font=small, fill=(65,65,65))
     top = int(ph * 0.31)
     d.rounded_rectangle((margin-10, top-8, pw-margin+10, top+int(ph*0.23)), radius=12, fill=(244,218,90,235))
-    hf = fx.get_font(82 * C.S, "Noto Serif Devanagari", True)
+    hf = fx.get_font(82 * C.S, "Noto Sans Devanagari", True)
     y = top + int(12*C.S)
     for line in fx.wrap_text(d, str(headline).upper(), hf, pw-2*margin-int(25*C.S))[:3]:
         d.text((margin,y),line,font=hf,fill=(22,24,28),stroke_width=1,stroke_fill=(22,24,28))
@@ -110,7 +110,7 @@ class PhotoScene:
         else:
             img = get_image(self.s, ctx)
             if img is None:
-                headline = self.s.get("caption") or self.s.get("overlay", {}).get("text") or self.s.get("narration", "HISTORICAL RECORD")
+                headline = self.s.get("overlay", {}).get("text") or self.s.get("caption") or self.s.get("narration", "HISTORICAL RECORD")
                 self.plate = fx.make_plate(newspaper_fallback(headline, self.s.get("overlay", {}).get("sub", "")))
             else:
                 if self.s.get("sepia"):
