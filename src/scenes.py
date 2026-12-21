@@ -586,10 +586,15 @@ class Overlay:
     def __init__(self, spec, L):
         self.o, self.cap, self.L = spec.get("overlay"), spec.get("caption"), L
         if self.o:
-            self.lay = fx.text_layer(self.o["text"], 130 * C.S, (255, 255, 255), stroke=int(6 * C.S))
-            self.sub = fx.text_layer(self.o["sub"], 56 * C.S, (235, 235, 235), stroke=int(4 * C.S)) if self.o.get("sub") else None
+            # These overlay strings are Latin/Hinglish; use a Latin-capable font explicitly.
+            # The Devanagari font fallback was producing tofu/square glyphs in the video.
+            self.lay = fx.text_layer(self.o["text"], 130 * C.S, (255, 255, 255),
+                                     family="DejaVu Sans", stroke=int(6 * C.S))
+            self.sub = fx.text_layer(self.o["sub"], 56 * C.S, (235, 235, 235),
+                                     family="DejaVu Sans", stroke=int(4 * C.S)) if self.o.get("sub") else None
         if self.cap:
-            self.caplay = fx.text_layer(self.cap, 46 * C.S, (255, 255, 255), align="left", stroke=int(3 * C.S),
+            self.caplay = fx.text_layer(self.cap, 46 * C.S, (255, 255, 255), align="left",
+                                        family="DejaVu Sans", stroke=int(3 * C.S),
                                         max_w=int(C.W * 0.5))
 
     def apply(self, f, t):
