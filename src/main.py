@@ -94,6 +94,10 @@ def main():
 
     cfg = json.load(open(a.script, encoding="utf-8"))
     specs = cfg["scenes"]
+    if cfg.get("visual_style") == "illustrated_2d":
+        for scene in specs:
+            if scene.get("kind", "photo") == "photo":
+                scene["illustrated_2d"] = True
     texts = [s.get("narration", "") for s in specs]
     C.set_quality(a.quality)
     os.makedirs(C.WORK_DIR, exist_ok=True)
