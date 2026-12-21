@@ -126,34 +126,18 @@ def camera(plate, z, cx, cy):
 
 
 def make_plate(img_bgr, pw=None, ph=None):
-    """Make a 1.25x-oversize plate from any photo: wide photos fill it, others sit on a blurred backdrop."""
+    """Create a full-bleed cinematic photo plate. Never letterbox portrait/square sources."""
     pw, ph = pw or int(C.W * 1.25), ph or int(C.H * 1.25)
     h, w = img_bgr.shape[:2]
-    ar = w / h
-    s = max(pw / w, ph / h)
-    bg = cv2.resize(img_bgr, (int(w * s) + 1, int(h * s) + 1), interpolation=cv2.INTER_AREA)
-    y0, x0 = (bg.shape[0] - ph) // 2, (bg.shape[1] - pw) // 2
-    bg = bg[y0:y0 + ph, x0:x0 + pw].copy()
-    if ar >= 1.55:
-        return bg
-    bg = cv2.GaussianBlur(bg, (0, 0), 25 * C.S)
-    bg = (bg * 0.35).astype(np.uint8)
-    fh = int(ph * 0.86)
-    fw = int(fh * ar)
-    if fw > pw * 0.9:
-        fw = int(pw * 0.9)
-        fh = int(fw / ar)
-    fg = cv2.resize(img_bgr, (fw, fh), interpolation=cv2.INTER_AREA)
-    b = max(6, int(8 * C.S))
-    fg = cv2.copyMakeBorder(fg, b, b, b, b, cv2.BORDER_CONSTANT, value=(225, 230, 235))
-    fh2, fw2 = fg.shape[:2]
-    y, x = (ph - fh2) // 2, (pw - fw2) // 2
-    sh = np.zeros((ph, pw), np.uint8)
-    sh[y + 14:y + 14 + fh2, x + 14:x + 14 + fw2] = 150
-    sh = cv2.GaussianBlur(sh, (0, 0), 18 * C.S)
-    bg = (bg.astype(np.float32) * (1 - sh[..., None] / 255.0 * 0.7)).astype(np.uint8)
-    bg[y:y + fh2, x:x + fw2] = fg
-    return bg
+    # Cover-crop to the plate aspect ratio. This removes black side bars and
+    # avoids the old framed-photo-on-dark-blur look that made scenes feel static.
+    scale = max(pw / w, ph / h)
+    rw, rh = int(round(w * scale)), int(round(h * scale))
+    interp = cv2.INTER_CUBIC if scale > 1 else cv2.INTER_AREA
+    full = cv2.resize(img_bgr, (rw, rh), interpolation=interp)
+    x0 = max(0, (rw - pw) // 2)
+    y0 = max(0, (rh - ph) // 2)
+    return full[y0:y0 + ph, x0:x0 + pw].copy()
 
 
 def motion_params(mode, p, pw, ph, zoom_amt=0.30, pan=1.0, focus=None):
