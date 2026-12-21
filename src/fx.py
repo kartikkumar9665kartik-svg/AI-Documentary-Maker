@@ -215,19 +215,22 @@ def grade(frame, style="documentary", grain=0.05, t=0.0, dust=True, params=None)
     """Full cinematic look: desaturate + tint curve + vignette + film grain + flicker + dust."""
     f = frame
     vstrength = 0.42
-    if params:  # style learned from a reference video / preset
-        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
-        g3 = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
-        sat = params.get("sat", 0.62)
-        f = cv2.addWeighted(f, sat, g3, 1 - sat, 0) if sat <= 1.0 else cv2.addWeighted(f, sat, g3, 1 - sat, 0)
-        f = cv2.LUT(f, _lut_custom(params.get("contrast", 1.0), params.get("warmth", 0.03)))
-        vstrength = params.get("vignette", 0.42)
-    elif style in ("documentary", "sepia", "bw"):
-        sat = {"documentary": 0.62, "sepia": 0.15, "bw": 0.0}[style]
+    if params:  # colour-forward reference preset
+        # Keep full colour even if an old preset requests low saturation.
+        sat = max(1.25, float(params.get("sat", 1.30)))
         g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
         g3 = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
         f = cv2.addWeighted(f, sat, g3, 1 - sat, 0)
-        f = cv2.LUT(f, _lut_for(style))
+        f = cv2.LUT(f, _lut_custom(params.get("contrast", 1.08), params.get("warmth", 0.04)))
+        vstrength = params.get("vignette", 0.0)
+    else:
+        # No black-and-white or sepia grading in any default style.
+        sat = 1.25
+        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        g3 = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
+        f = cv2.addWeighted(f, sat, g3, 1 - sat, 0)
+        f = cv2.LUT(f, _lut_custom(1.08, 0.04))
+        vstrength = 0.0
     out = f.astype(np.float32) * _vignette(vstrength)
     if grain > 0:
         gh, gw = C.H // 2, C.W // 2
