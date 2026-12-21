@@ -13,18 +13,18 @@
   "pan_scale": 1.3,
   "transition_weights": {
     "fade": 0.12,
-    "dip": 0.12,
-    "flash": 0.24,
-    "glitch": 0.22,
-    "whip": 0.12,
+    "dip": 0.02,
+    "flash": 0.30,
+    "glitch": 0.04,
+    "whip": 0.24,
     "cut": 0.18
   },
   "grade_params": {
-    "sat": 1.25,
-    "contrast": 1.28,
-    "warmth": 0,
-    "vignette": 0.22,
-    "grain": 0.018
+    "sat": 1.38,
+    "contrast": 1.16,
+    "warmth": 0.055,
+    "vignette": 0.0,
+    "grain": 0.004
   },
   "text": {
     "overlays_per_min": 9,
