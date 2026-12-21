@@ -30,26 +30,65 @@ def _clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
 
 
-def _search(query, video=False, limit=25):
-    q = ("filetype:video " if video else "filetype:bitmap ") + query
-    params = dict(action="query", format="json", generator="search", gsrnamespace=6, gsrlimit=limit,
-                  gsrsearch=q, prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=2400)
-    try:
-        r = _get(API, params=params)
-        pages = r.json().get("query", {}).get("pages", {})
-    except Exception as e:
-        print(f"  [fetch] search failed for '{query}': {e}")
-        return []
-    items = sorted(pages.values(), key=lambda p: p.get("index", 99))
-    out = []
-    for p in items:
-        ii = (p.get("imageinfo") or [None])[0]
-        if not ii:
+def _search(query, video=False, limit=50):
+    """
+    Search Commons with progressively broader queries. The old filetype:bitmap
+    prefix was too restrictive and caused most valid historical searches to
+    return zero results.
+    """
+    base = re.sub(r"\\s+", " ", query or "").strip()
+    variants = []
+    if base:
+        variants.append(base)
+        # Drop generic words that often prevent Commons from finding archives.
+        broad = re.sub(
+            r"\\b(historical|historically|archive|archival|photograph|photographs|photo|photos|"
+            r"historical site|close up|dramatic|dark studio)\\b",
+            " ", base, flags=re.I
+        )
+        broad = re.sub(r"\\s+", " ", broad).strip()
+        if broad and broad.lower() != base.lower():
+            variants.append(broad)
+        # Last-resort Commons file namespace query.
+        variants.append(("filetype:video " if video else "filetype:bitmap ") + base)
+
+    seen, out = set(), []
+    for q in variants:
+        params = dict(
+            action="query", format="json", generator="search",
+            gsrnamespace=6, gsrlimit=min(50, max(25, limit)),
+            gsrsearch=q,
+            prop="imageinfo", iiprop="url|size|mime|extmetadata",
+            iiurlwidth=2400
+        )
+        try:
+            r = _get(API, params=params)
+            r.raise_for_status()
+            pages = r.json().get("query", {}).get("pages", {})
+        except Exception as e:
+            print(f"  [fetch] search failed for '{q}': {e}")
             continue
-        lic = _ok_license(ii.get("extmetadata", {}))
-        if not lic:
-            continue
-        out.append(dict(title=p["title"], info=ii, license=lic))
+        items = sorted(pages.values(), key=lambda p: p.get("index", 99))
+        for p in items:
+            title = p.get("title", "")
+            if not title or title in seen:
+                continue
+            seen.add(title)
+            ii = (p.get("imageinfo") or [None])[0]
+            if not ii:
+                continue
+            lic = _ok_license(ii.get("extmetadata", {}))
+            if not lic:
+                continue
+            if video:
+                if not (ii.get("mime", "").startswith("video") or ii.get("mime") == "application/ogg"):
+                    continue
+            elif ii.get("mime") not in ("image/jpeg", "image/png"):
+                continue
+            out.append(dict(title=title, info=ii, license=lic))
+        # Stop once enough usable licensed media has been found.
+        if len(out) >= 8:
+            break
     return out
 
 
