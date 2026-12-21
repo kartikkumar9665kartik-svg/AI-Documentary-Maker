@@ -77,9 +77,9 @@ def _search(query, video=False, limit=50):
             ii = (p.get("imageinfo") or [None])[0]
             if not ii:
                 continue
-            lic = _ok_license(ii.get("extmetadata", {}))
-            if not lic:
-                continue
+            # User requested broad image selection without filtering by licence label.
+            # Keep every suitable image result; retain any available licence text for credits.
+            lic = _ok_license(ii.get("extmetadata", {})) or "licence not checked"
             if video:
                 if not (ii.get("mime", "").startswith("video") or ii.get("mime") == "application/ogg"):
                     continue
