@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Download reusable historical photos and video clips from Wikimedia Commons."""
+"""Download reusable historical photos and video clips from Wikimedia Commons.
+The workflow installs requests before running this downloader.
+"""
 import json, re, time
 from pathlib import Path
 from urllib.parse import quote
