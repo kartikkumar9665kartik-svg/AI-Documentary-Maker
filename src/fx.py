@@ -14,31 +14,39 @@ def find_font(family="Noto Sans Devanagari", bold=True):
     key = (family, bold)
     if key in _font_cache:
         return _font_cache[key]
-    pattern = family + (":bold" if bold else "")
     path = None
-    try:
-        out = subprocess.run(["fc-match", "-f", "%{file}", pattern],
-                             capture_output=True, text=True, timeout=10).stdout.strip()
-        if out:
-            path = out
-    except Exception:
-        pass
-    for fb in ["/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
-               "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-               "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"]:
-        if path is None:
-            try:
-                open(fb, "rb").close()
+    # Prefer the real Noto Devanagari font file. fc-match can silently return
+    # DejaVu Sans when the requested family is missing, which produces square glyphs.
+    if family == "Noto Sans Devanagari":
+        candidates = [
+            "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf" if bold else
+            "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSansDevanagariUI-Bold.ttf" if bold else
+            "/usr/share/fonts/truetype/noto/NotoSansDevanagariUI-Regular.ttf",
+        ]
+        for candidate in candidates:
+            if os.path.isfile(candidate):
+                path = candidate
+                break
+    if path is None:
+        pattern = family + (":style=Bold" if bold else "")
+        try:
+            out = subprocess.run(["fc-match", "-f", "%{file}", pattern],
+                                 capture_output=True, text=True, timeout=10).stdout.strip()
+            if out and os.path.isfile(out):
+                path = out
+        except Exception:
+            pass
+    if path is None:
+        for fb in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+                   "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf"]:
+            if os.path.isfile(fb):
                 path = fb
-            except OSError:
-                pass
-    if path and "DejaVu" in path or path and "Liberation" in path:
-        print("  [font] WARNING: Devanagari font not found - Hindi text on screen may show boxes. "
-              "Install: sudo apt-get install fonts-noto-core")
+                break
+    if family == "Noto Sans Devanagari" and (not path or "Devanagari" not in path):
+        raise RuntimeError("Noto Sans Devanagari font missing. Install fonts-noto-core before rendering.")
     _font_cache[key] = path
     return path
-
-
 def get_font(size, family="Noto Sans Devanagari", bold=True):
     path = find_font(family, bold)
     size = max(8, int(size))
