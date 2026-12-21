@@ -61,42 +61,65 @@ def lerp(a, b, e):
 
 
 def newspaper_fallback(headline, sub=""):
-    """Create an original newspaper clipping when no relevant photo is available."""
+    """Create a lively newspaper clipping over a colorful editorial motion-graphic backdrop."""
     pw, ph = int(C.W * 1.25), int(C.H * 1.25)
-    paper = noise_tex(ph, pw, (190, 190, 178), 7, 1.5, 0.06)
+    # Saturated blue/teal backdrop prevents the fallback from becoming a dull full-screen page.
+    bg = noise_tex(ph, pw, (42, 76, 92), 13, 2.0, 0.12)
+    yy, xx = np.mgrid[0:ph, 0:pw].astype(np.float32)
+    glow = np.exp(-(((xx-pw*0.78)/(pw*0.42))**2 + ((yy-ph*0.24)/(ph*0.55))**2))
+    bg = np.clip(bg.astype(np.float32) + glow[...,None]*np.array([12,55,38],np.float32),0,255).astype(np.uint8)
+    # Graphic rings and diagonal accent lines add energy behind the clipping.
+    for radius, thickness, color in ((int(ph*.25), 5, (25,190,245)), (int(ph*.34), 3, (30,130,185))):
+        cv2.ellipse(bg, (int(pw*.78),int(ph*.52)), (radius,radius), -18, 205, 520, color, thickness, cv2.LINE_AA)
+    for k in range(5):
+        x = int(pw*(0.04+k*.035))
+        cv2.line(bg,(x,int(ph*.82)),(x+int(pw*.22),int(ph*.60)),(30,150,205),max(2,int(3*C.S)),cv2.LINE_AA)
+
+    cw, ch = int(pw*.78), int(ph*.76)
+    paper = noise_tex(ch, cw, (218, 215, 197), 7, 1.4, 0.05)
     pil = Image.fromarray(cv2.cvtColor(paper, cv2.COLOR_BGR2RGB))
     d = ImageDraw.Draw(pil)
-    margin = int(pw * 0.075)
-    mast = fx.get_font(72 * C.S, "DejaVu Sans", True)
-    small = fx.get_font(25 * C.S, "DejaVu Sans", True)
-    d.text((margin, int(ph * 0.055)), "THE HISTORY CHRONICLE", font=mast, fill=(28,30,34))
-    d.line((margin, int(ph * 0.17), pw-margin, int(ph * 0.17)), fill=(45,45,45), width=max(3,int(5*C.S)))
-    d.text((margin, int(ph * 0.19)), "SPECIAL ARCHIVE EDITION  •  DOCUMENTED HISTORY", font=small, fill=(65,65,65))
-    top = int(ph * 0.31)
-    d.rounded_rectangle((margin-10, top-8, pw-margin+10, top+int(ph*0.23)), radius=12, fill=(244,218,90,235))
-    hf = fx.get_font(82 * C.S, "DejaVu Sans", True)
-    y = top + int(12*C.S)
-    for line in fx.wrap_text(d, str(headline).upper(), hf, pw-2*margin-int(25*C.S))[:3]:
-        d.text((margin,y),line,font=hf,fill=(22,24,28),stroke_width=1,stroke_fill=(22,24,28))
-        y += int(102*C.S)
+    margin = int(cw*.065)
+    mast = fx.get_font(48*C.S, "DejaVu Sans", True)
+    small = fx.get_font(17*C.S, "DejaVu Sans", True)
+    d.text((margin,int(ch*.045)), "THE HISTORY CHRONICLE", font=mast, fill=(25,30,35))
+    d.line((margin,int(ch*.16),cw-margin,int(ch*.16)),fill=(35,40,45),width=max(2,int(4*C.S)))
+    d.text((margin,int(ch*.18)), "SPECIAL ARCHIVE EDITION  •  DOCUMENTED HISTORY", font=small, fill=(65,65,65))
+    top = int(ch*.29)
+    d.rounded_rectangle((margin-6,top-5,cw-margin+6,top+int(ch*.24)),radius=10,fill=(255,220,45))
+    hf = fx.get_font(58*C.S,"DejaVu Sans",True)
+    y = top+int(10*C.S)
+    for line in fx.wrap_text(d,str(headline).upper(),hf,cw-2*margin-int(18*C.S))[:3]:
+        d.text((margin,y),line,font=hf,fill=(18,22,28),stroke_width=1,stroke_fill=(18,22,28))
+        y += int(72*C.S)
     if sub:
-        sf = fx.get_font(38*C.S, "DejaVu Sans", False)
-        for line in fx.wrap_text(d,str(sub),sf,pw-2*margin)[:2]:
-            d.text((margin,y+int(18*C.S)),line,font=sf,fill=(45,45,45))
-            y += int(55*C.S)
-    col_top = int(ph * 0.64)
-    gap = int(28*C.S)
-    col_w = int((pw-2*margin-2*gap)/3)
+        sf = fx.get_font(27*C.S,"DejaVu Sans",False)
+        for line in fx.wrap_text(d,str(sub),sf,cw-2*margin)[:2]:
+            d.text((margin,y+int(8*C.S)),line,font=sf,fill=(45,45,45))
+            y += int(39*C.S)
+    col_top = int(ch*.62)
+    gap = int(18*C.S)
+    col_w = int((cw-2*margin-2*gap)/3)
     for col in range(3):
-        x = margin + col*(col_w+gap)
-        yy = col_top
-        for row in range(11):
-            ww = int(col_w*(0.72+0.25*((row+col)%3)/2))
-            d.rectangle((x,yy,x+ww,yy+max(3,int(7*C.S))),fill=(95,94,88))
-            yy += int(25*C.S)
+        x = margin+col*(col_w+gap)
+        yy0 = col_top
+        for row in range(8):
+            ww = int(col_w*(.72+.25*((row+col)%3)/2))
+            d.rectangle((x,yy0,x+ww,yy0+max(2,int(5*C.S))),fill=(100,98,90))
+            yy0 += int(17*C.S)
         if col:
-            d.line((x-gap//2,col_top,x-gap//2,ph-int(ph*0.07)),fill=(120,118,108),width=2)
-    return cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
+            d.line((x-gap//2,col_top,x-gap//2,ch-int(ch*.06)),fill=(135,130,118),width=1)
+    # Tilt and shadow the paper like a floating editorial clipping.
+    paper_rgba = pil.convert("RGBA").rotate(-4,expand=True,resample=Image.BICUBIC)
+    shadow = Image.new("RGBA",paper_rgba.size,(0,0,0,0))
+    shadow.putalpha(paper_rgba.getchannel("A").filter(__import__("PIL").ImageFilter.GaussianBlur(18*C.S)))
+    shadow_rgb = Image.new("RGBA",shadow.size,(0,0,0,155))
+    shadow_rgb.putalpha(shadow.getchannel("A"))
+    x0,y0=(pw-paper_rgba.width)//2,(ph-paper_rgba.height)//2
+    base = Image.fromarray(cv2.cvtColor(bg,cv2.COLOR_BGR2RGB)).convert("RGBA")
+    base.alpha_composite(shadow_rgb,(x0+18*C.S,y0+22*C.S))
+    base.alpha_composite(paper_rgba,(x0,y0))
+    return cv2.cvtColor(np.array(base.convert("RGB")),cv2.COLOR_RGB2BGR)
 
 
 # ------------------------------------------------------------------ photo
