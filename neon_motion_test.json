@@ -1,0 +1,44 @@
+{
+  "name": "neon_motion_test",
+  "target_asl": 3.8,
+  "motion_weights": {
+    "zoom_in": 0.48,
+    "zoom_out": 0.22,
+    "pan_left": 0.12,
+    "pan_right": 0.12,
+    "pan_up": 0.03,
+    "pan_down": 0.03
+  },
+  "zoom_amt": 0.42,
+  "pan_scale": 1.3,
+  "transition_weights": {
+    "fade": 0.12,
+    "dip": 0.12,
+    "flash": 0.24,
+    "glitch": 0.22,
+    "whip": 0.12,
+    "cut": 0.18
+  },
+  "grade_params": {
+    "sat": 1.25,
+    "contrast": 1.28,
+    "warmth": 0,
+    "vignette": 0.22,
+    "grain": 0.018
+  },
+  "text": {
+    "overlays_per_min": 9,
+    "avg_duration": 2.2,
+    "position": "center"
+  },
+  "sound": {
+    "music_volume": 0.22,
+    "duck": 0.8,
+    "sfx_on_cut": 0.65,
+    "impact_on_text": true,
+    "bass": 0.85
+  },
+  "effects": {
+    "glitch_prob": 0.012
+  }
+}
