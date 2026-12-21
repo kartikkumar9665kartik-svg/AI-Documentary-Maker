@@ -1,0 +1,48 @@
+name: Render Hitler Evidence Board Documentary
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'inputs/hitler_evidence_board.json'
+      - '.github/workflows/render-hitler-evidence-board.yml'
+      - 'src/**'
+      - 'styles/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fontconfig
+          sudo fc-cache -f
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Render documentary using free Hindi narration
+        run: |
+          python -m src.main --script inputs/hitler_evidence_board.json --out output/hitler-evidence-board-documentary.mp4 --quality final --style neon_motion_test.json --no-whisper
+      - name: Validate video
+        run: |
+          test -s output/hitler-evidence-board-documentary.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of default=noprint_wrappers=1 output/hitler-evidence-board-documentary.mp4
+          test -s output/credits.txt
+      - name: Upload finished documentary
+        uses: actions/upload-artifact@v4
+        with:
+          name: hitler-evidence-board-documentary
+          path: |
+            output/hitler-evidence-board-documentary.mp4
+            output/credits.txt
+            output/subtitles.ass
+          if-no-files-found: error
+          retention-days: 14
