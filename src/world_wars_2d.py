@@ -36,12 +36,21 @@ def wrap(draw, text, f, width):
     if line: lines.append(line)
     return lines
 
-def draw_scene(scene, t, total, chapter):
-    im = Image.new("RGB", (W,H), (22,29,35)); d = ImageDraw.Draw(im)
-    # muted parchment/war-film palette and animated atmospheric particles
-    for y in range(H):
-        shade = int(25 + 17*y/H)
-        d.line((0,y,W,y), fill=(shade, shade+2, shade+1))
+def draw_scene(scene, t, total, chapter, background=None):
+    if background is not None:
+        if isinstance(background, np.ndarray):
+            rgb = cv2.cvtColor(cv2.resize(background, (W,H)), cv2.COLOR_BGR2RGB)
+            im = Image.fromarray(rgb).convert("RGB")
+        else:
+            im = Image.open(background).convert("RGB").resize((W,H))
+        im = Image.blend(im, Image.new("RGB",(W,H),(12,18,22)), 0.38)
+    else:
+        im = Image.new("RGB", (W,H), (22,29,35))
+        # muted parchment/war-film palette and animated atmospheric particles
+        for y in range(H):
+            shade = int(25 + 17*y/H)
+            ImageDraw.Draw(im).line((0,y,W,y), fill=(shade, shade+2, shade+1))
+    d = ImageDraw.Draw(im)
     phase = scene.get("type","battle")
     progress = min(1, t/max(total, .1))
     # distant hills and ground
@@ -169,16 +178,31 @@ def main():
         audio=TMP/f"chapter_{idx:02d}.mp3"
         asyncio.run(make_voice(text,audio,voice))
         duration=probe_duration(audio)
-        # 12fps true procedural animation, chapter-specific moving scene
+        # Use chapter-matched downloaded historical media as the moving scene background.
         scene=ch.get("scene",{"type":"battle"})
+        asset_folder=ROOT/"assets/world_wars"/f"chapter_{idx:02d}_"+__import__("re").sub(r"[^a-zA-Z0-9_-]+","_",ch["title"]).strip("_")[:48]
+        image_files=sorted([*asset_folder.glob("*.jpg"),*asset_folder.glob("*.jpeg"),*asset_folder.glob("*.png"),*asset_folder.glob("*.webp")]) if asset_folder.exists() else []
+        clip_files=sorted([*asset_folder.glob("*.mp4"),*asset_folder.glob("*.webm")]) if asset_folder.exists() else []
+        still=cv2.imread(str(image_files[0])) if image_files else None
+        media_cap=cv2.VideoCapture(str(clip_files[0])) if clip_files else None
+        if media_cap is not None and not media_cap.isOpened():
+            media_cap.release(); media_cap=None
         video=TMP/f"chapter_{idx:02d}.mp4"
         writer=cv2.VideoWriter(str(video),cv2.VideoWriter_fourcc(*"mp4v"),FPS,(W,H))
         frame_count=math.ceil(duration*FPS)
         for f in range(frame_count):
             t=f/FPS
-            frame=draw_scene(scene,t,duration,ch["title"])
+            media_frame=None
+            if media_cap is not None:
+                ok, media_frame=media_cap.read()
+                if not ok:
+                    media_cap.set(cv2.CAP_PROP_POS_FRAMES,0)
+                    ok, media_frame=media_cap.read()
+                if not ok: media_frame=None
+            frame=draw_scene(scene,t,duration,ch["title"],media_frame if media_frame is not None else still)
             writer.write(frame)
         writer.release()
+        if media_cap is not None: media_cap.release()
         mux=TMP/f"mux_{idx:02d}.mp4"
         subprocess.run(["ffmpeg","-y","-i",str(video),"-i",str(audio),"-c:v","libx264","-preset","veryfast","-crf","25","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-shortest",str(mux)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         clips.append(mux)
