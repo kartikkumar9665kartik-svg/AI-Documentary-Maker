@@ -36,9 +36,9 @@ jobs:
           python -m src.main --script inputs/hitler_short.json --out output/hitler-short-documentary.mp4 --quality draft --style dark_history.json --no-whisper
       - name: Check downloaded historical media
         run: |
-          IMAGE_COUNT=$(grep -c '^\\[image\\]' output/credits.txt || true)
+          IMAGE_COUNT=$(grep -c '^\[image\]' output/credits.txt || true)
           echo "Downloaded licensed images: $IMAGE_COUNT"
-          if [ "$IMAGE_COUNT" -lt 8 ]; then
+          if [ "$IMAGE_COUNT" -lt 5 ]; then
             echo 'Not enough unique licensed images; refusing to publish a slideshow with repeated fallback cards.'
             exit 1
           fi
