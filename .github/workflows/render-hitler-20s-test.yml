@@ -35,6 +35,8 @@ jobs:
       - name: Render 20-second visual test
         run: |
           python -m src.main --script inputs/hitler_20s_test.json --out output/hitler-20s-visual-test.mp4 --quality final --style dark_history.json --no-whisper
+          ffmpeg -y -loglevel error -i output/hitler-20s-visual-test.mp4 -t 20 -c copy output/hitler-20s-visual-test-trimmed.mp4
+          mv output/hitler-20s-visual-test-trimmed.mp4 output/hitler-20s-visual-test.mp4
       - name: Validate output
         run: |
           test -s output/hitler-20s-visual-test.mp4
