@@ -32,7 +32,7 @@ jobs:
           pip install -r requirements.txt
       - name: Render 2D documentary with unique scene assets
         run: |
-          python -m src.main --script inputs/hitler_short.json --out output/hitler-short-documentary.mp4 --quality draft --style dark_history --no-whisper
+          python -m src.main --script inputs/hitler_short.json --out output/hitler-short-documentary.mp4 --quality draft --style dark_history.json --no-whisper
       - name: Upload rendered video and media credits
         uses: actions/upload-artifact@v4
         with:
