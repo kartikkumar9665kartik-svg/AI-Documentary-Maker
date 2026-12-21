@@ -1,6 +1,6 @@
 {
   "name": "dark_history",
-  "target_asl": 5.0,
+  "target_asl": 3.8,
   "motion_weights": {
     "zoom_in": 0.45,
     "zoom_out": 0.2,
@@ -10,26 +10,26 @@
     "pan_down": 0.04,
     "static": 0.03
   },
-  "zoom_amt": 0.28,
-  "pan_scale": 1.0,
+  "zoom_amt": 0.34,
+  "pan_scale": 1.25,
   "transition_weights": {
-    "fade": 0.45,
-    "dip": 0.25,
-    "flash": 0.08,
-    "glitch": 0.07,
-    "whip": 0.03,
-    "cut": 0.12
+    "fade": 0.25,
+    "dip": 0.12,
+    "flash": 0.18,
+    "glitch": 0.12,
+    "whip": 0.15,
+    "cut": 0.18
   },
   "grade_params": {
-    "sat": 0.45,
-    "contrast": 1.18,
-    "warmth": 0.04,
-    "vignette": 0.5,
-    "grain": 0.055
+    "sat": 0.68,
+    "contrast": 1.2,
+    "warmth": 0.025,
+    "vignette": 0.38,
+    "grain": 0.035
   },
   "text": {
-    "overlays_per_min": 2.5,
-    "avg_duration": 3.2,
+    "overlays_per_min": 4.5,
+    "avg_duration": 2.8,
     "position": "center"
   },
   "sound": {
