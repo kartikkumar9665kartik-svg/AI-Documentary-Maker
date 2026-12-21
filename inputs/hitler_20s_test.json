@@ -45,7 +45,7 @@
         "dur": 2.7,
         "pos": "center"
       },
-      "transition": "whip"
+      "transition": "fade"
     },
     {
       "kind": "photo",
@@ -62,7 +62,7 @@
         "dur": 3,
         "pos": "center"
       },
-      "transition": "glitch"
+      "transition": "dip"
     }
   ]
 }
