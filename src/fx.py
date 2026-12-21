@@ -1,3 +1,4 @@
+import os
 """Frame-level effects: fonts, text layers, ken-burns, color grade, grain, glitch, transitions."""
 import subprocess
 import numpy as np
