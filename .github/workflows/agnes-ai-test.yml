@@ -27,7 +27,6 @@ jobs:
         run: |
           python - <<'PY'
           import json, os, time, sys
-          from urllib.parse import urlencode
           import requests
 
           KEY = os.environ["AGNES_API_KEY"]
@@ -51,13 +50,53 @@ jobs:
           }
 
           print("Submitting one 5-second text-to-video request...")
-          r = requests.post(ROOT + "/v1/videos", headers=headers, json=payload, timeout=90)
-          if not r.ok:
-              print(f"Create request failed: HTTP {r.status_code}")
-              print((r.text or "(empty response)")[:1500])
+          response = None
+          for submit_attempt in range(1, 9):
+              try:
+                  response = requests.post(
+                      ROOT + "/v1/videos",
+                      headers=headers,
+                      json=payload,
+                      timeout=90
+                  )
+              except requests.RequestException as exc:
+                  print(f"Submit attempt {submit_attempt}/8: network error: {exc}")
+                  if submit_attempt == 8:
+                      sys.exit(1)
+                  wait = min(15 * submit_attempt, 90)
+                  print(f"Retrying in {wait} seconds...")
+                  time.sleep(wait)
+                  continue
+
+              if response.ok:
+                  print(f"Agnes accepted the request on attempt {submit_attempt}/8.")
+                  break
+
+              try:
+                  error_data = response.json()
+              except ValueError:
+                  error_data = {"message": (response.text or "(empty response)")[:1000]}
+
+              error_code = str(error_data.get("code", "")).lower()
+              retryable = response.status_code in (429, 500, 502, 503, 504)
+              print(f"Create request failed: HTTP {response.status_code}")
+              print(json.dumps(error_data, ensure_ascii=False)[:1500])
+
+              if not retryable or submit_attempt == 8:
+                  sys.exit(1)
+
+              wait = min(15 * submit_attempt, 90)
+              print(f"Temporary Agnes/API capacity error. Retrying in {wait} seconds...")
+              time.sleep(wait)
+          else:
+              print("Could not submit the video request after 8 attempts.")
               sys.exit(1)
 
-          data = r.json()
+          if response is None or not response.ok:
+              print("Agnes did not accept the video request.")
+              sys.exit(1)
+
+          data = response.json()
           obj = data.get("data") if isinstance(data.get("data"), dict) else data
           video_id = obj.get("video_id") or data.get("video_id") or obj.get("id") or data.get("id")
           if not video_id:
