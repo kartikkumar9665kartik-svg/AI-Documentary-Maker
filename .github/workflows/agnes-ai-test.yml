@@ -1,0 +1,129 @@
+name: Agnes AI - 5 Second Video Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  agnes-video-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check API key is configured
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: |
+          if [ -z "$AGNES_API_KEY" ]; then
+            echo "::error::AGNES_API_KEY secret is missing or empty."
+            exit 1
+          fi
+          echo "Agnes API key detected (value hidden)."
+
+      - name: Generate and download 5-second test video
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, time, sys
+          from urllib.parse import urlencode
+          import requests
+
+          KEY = os.environ["AGNES_API_KEY"]
+          MODEL = "agnes-video-2.5-flash"
+          ROOT = "https://apihub.agnes-ai.com"
+          headers = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
+
+          payload = {
+              "model": MODEL,
+              "prompt": (
+                  "A cinematic documentary shot of an old European city street at golden hour, "
+                  "vintage cars passing slowly, pedestrians moving naturally, warm vivid colors, "
+                  "subtle realistic camera push-in, detailed architecture, professional historical "
+                  "documentary cinematography, smooth natural motion, 16:9."
+              ),
+              "mode": "text",
+              "seconds": "5",
+              "size": "720P",
+              "aspect_ratio": "16:9",
+              "n": 1
+          }
+
+          print("Submitting one 5-second text-to-video request...")
+          r = requests.post(ROOT + "/v1/videos", headers=headers, json=payload, timeout=90)
+          if not r.ok:
+              print(f"Create request failed: HTTP {r.status_code}")
+              print((r.text or "(empty response)")[:1500])
+              sys.exit(1)
+
+          data = r.json()
+          obj = data.get("data") if isinstance(data.get("data"), dict) else data
+          video_id = obj.get("video_id") or data.get("video_id") or obj.get("id") or data.get("id")
+          if not video_id:
+              print("API response did not include a video_id:")
+              print(json.dumps(data, ensure_ascii=False)[:2000])
+              sys.exit(1)
+
+          print("Video task accepted. Waiting for completion (video ID hidden).")
+          result = None
+          for attempt in range(1, 61):
+              params = {"video_id": video_id, "model_name": MODEL}
+              q = requests.get(ROOT + "/agnesapi", headers=headers, params=params, timeout=60)
+              if q.status_code == 429 or q.status_code >= 500:
+                  print(f"Poll attempt {attempt}: HTTP {q.status_code}; retrying...")
+                  time.sleep(min(10 + attempt, 30))
+                  continue
+              q.raise_for_status()
+              status_data = q.json()
+              status_obj = status_data.get("data") if isinstance(status_data.get("data"), dict) else status_data
+              status = str(status_obj.get("status", "")).lower()
+              print(f"Poll attempt {attempt}: status={status or 'pending'}")
+              if status in ("completed", "succeeded", "success", "done"):
+                  result = status_obj
+                  break
+              if status in ("failed", "error", "cancelled"):
+                  print("Video generation failed:")
+                  print(json.dumps(status_data, ensure_ascii=False)[:2000])
+                  sys.exit(1)
+              time.sleep(10)
+
+          if result is None:
+              print("Timed out waiting for Agnes video generation.")
+              sys.exit(1)
+
+          video_url = result.get("url") or result.get("video_url")
+          if not video_url:
+              print("Generation completed, but no downloadable video URL was returned:")
+              print(json.dumps(result, ensure_ascii=False)[:2000])
+              sys.exit(1)
+
+          os.makedirs("output", exist_ok=True)
+          with requests.get(video_url, stream=True, timeout=120) as v:
+              v.raise_for_status()
+              with open("output/agnes-test-5s.mp4", "wb") as f:
+                  for chunk in v.iter_content(chunk_size=1024 * 1024):
+                      if chunk:
+                          f.write(chunk)
+
+          size = os.path.getsize("output/agnes-test-5s.mp4")
+          if size < 100_000:
+              print(f"Downloaded file is unexpectedly small ({size} bytes).")
+              sys.exit(1)
+          print(f"SUCCESS: downloaded output/agnes-test-5s.mp4 ({size} bytes).")
+          PY
+
+      - name: Verify MP4
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 output/agnes-test-5s.mp4
+          ffmpeg -v error -i output/agnes-test-5s.mp4 -f null -
+
+      - name: Upload test video
+        uses: actions/upload-artifact@v4
+        with:
+          name: agnes-ai-5-second-test
+          path: output/agnes-test-5s.mp4
+          if-no-files-found: error
+          retention-days: 7
