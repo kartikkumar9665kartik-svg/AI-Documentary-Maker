@@ -158,9 +158,12 @@ def make_scene(index, spec, style, total_scenes):
     cam.location=(-1.0,-18,8.2); point_camera(cam,(0,2,2.5)); cam.keyframe_insert(data_path="location",frame=1)
     cam.location=(1.0,-14,7.2); point_camera(cam,(0,2.5,2.4)); cam.keyframe_insert(data_path="location",frame=90)
     sc=bpy.context.scene
-    engine_ids=[item.identifier for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
-    sc.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engine_ids else "BLENDER_EEVEE"
-    # Keep defaults for Eevee sampling so the script works across Blender 3.x and 4.x.
+    # Use CPU Cycles in headless GitHub runners. Eevee may require an EGL/GPU
+    # context that is not available on hosted Linux runners.
+    sc.render.engine="CYCLES"
+    sc.cycles.device="CPU"
+    sc.cycles.samples=16
+    sc.render.use_file_extension=True
     sc.render.resolution_x=1920; sc.render.resolution_y=1080; sc.render.resolution_percentage=100
     sc.render.fps=30; sc.world.color=(0.025,0.025,0.025)
     sc.view_settings.view_transform="AgX"
