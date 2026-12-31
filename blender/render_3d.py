@@ -177,11 +177,16 @@ def main():
     for i,sp in enumerate(specs):
         # Keep a useful, testable 3-second scene per script entry.
         sc=make_scene(i,sp,a.style,len(specs))
-        sc.render.image_settings.file_format="FFMPEG"
-        sc.render.ffmpeg.format="MPEG4"; sc.render.ffmpeg.codec="H264"; sc.render.ffmpeg.constant_rate_factor="MEDIUM"
-        sc.render.filepath=os.path.abspath(os.path.join(tmp,f"scene_{i:03d}.mp4"))
+        # Blender 5 does not expose FFMPEG as an image file format; render PNGs and encode with ffmpeg.
+        frame_dir=os.path.abspath(os.path.join(tmp,f"scene_{i:03d}"))
+        os.makedirs(frame_dir,exist_ok=True)
+        sc.render.image_settings.file_format="PNG"
+        sc.render.image_settings.color_mode="RGB"
+        sc.render.filepath=os.path.join(frame_dir,"frame_")
         bpy.ops.render.render(animation=True)
-        segments.append(sc.render.filepath)
+        clip=os.path.abspath(os.path.join(tmp,f"scene_{i:03d}.mp4"))
+        subprocess.run(["ffmpeg","-y","-framerate","30","-i",os.path.join(frame_dir,"frame_%04d.png"),"-c:v","libx264","-pix_fmt","yuv420p","-crf","20","-preset","veryfast","-movflags","+faststart",clip],check=True)
+        segments.append(clip)
     concat=os.path.abspath(os.path.join(tmp,"concat.txt"))
     with open(concat,"w",encoding="utf-8") as f:
         for p in segments: f.write("file '"+p.replace("'","'\\''")+"'\n")
