@@ -71,9 +71,9 @@ Open **Actions → AI Documentary Maker → Run workflow** and select **visual_e
 | `animated_3d` | Colorful stylized procedural 3D cinematic scenes |
 | `historical_3d` | Fortress / battlefield-inspired procedural 3D scenes |
 
-The Blender renderer is in `blender/render_3d.py`. It creates original low-poly environments, generic animated figures, 3D titles, lighting and camera movement, then exports an MP4. It can add `inputs/voiceover.mp3` when present.
+The Blender renderer is in `blender/render_3d.py`. Before rendering, `tools/download_3d_assets.py` downloads a starter library of real textured GLB models into `assets/3d/`: knights, an archer, a town guard, castles, a village and a saddled horse. Blender imports these models into matching scenes and renders the result with real 3D geometry, lighting and camera movement. The downloads are CC0 1.0 and the generated `assets/3d/manifest.json` records their sources and download status. Binary models are fetched during Actions runs rather than committed to Git, keeping the repository small.
 
-**Important limitation:** this is a free procedural 3D renderer, not a text-to-3D AI model generator. It does not yet create custom animals, detailed human likenesses, lip-sync or character-specific acting from a prompt. For those, you need suitable 3D character models and a rig/animation pipeline. Use a short script first to test the new modes.
+**Important limitation:** the starter GLB pack contains a mix of static and animated-ready models; the current renderer imports them as scene assets but does not yet retarget character animations, create facial acting/lip-sync, or generate custom likenesses from prompts. This is real Blender 3D rendering with reusable model assets, not a text-to-3D AI generator. Start with a short script to test the modes.
 
 ## 🎯 Reference Video Style Matching
 Run workflow करते समय **reference_url** में किसी YouTube documentary का लिंक डालें। सिस्टम उसे सिर्फ़ *विश्लेषण* के लिए (कम रिज़ॉल्यूशन में) उतारकर मापता है और फिर हटा देता है:
