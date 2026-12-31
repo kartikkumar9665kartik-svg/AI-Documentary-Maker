@@ -24,6 +24,15 @@ on:
         description: "Optional YouTube reference URL (style analysis only)"
         required: false
         type: string
+      visual_engine:
+        description: "Choose 2D documentary or procedural Blender 3D"
+        required: true
+        default: "documentary_2d"
+        type: choice
+        options:
+          - documentary_2d
+          - animated_3d
+          - historical_3d
 
 permissions:
   contents: read
@@ -56,27 +65,30 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra blender
 
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Render documentary
+      - name: Render 2D documentary
+        if: inputs.visual_engine == 'documentary_2d'
         env:
           QUALITY: ${{ inputs.quality }}
           STYLE: ${{ inputs.style }}
           REFERENCE_URL: ${{ inputs.reference_url }}
         run: |
           ARGS=(--script inputs/script.json --out output/documentary.mp4 --quality "$QUALITY" --style "$STYLE")
-          if [ -n "$REFERENCE_URL" ]; then
-            ARGS+=(--reference "$REFERENCE_URL")
-          fi
-          if [ -f inputs/voiceover.mp3 ]; then
-            ARGS+=(--voice inputs/voiceover.mp3)
-          fi
+          if [ -n "$REFERENCE_URL" ]; then ARGS+=(--reference "$REFERENCE_URL"); fi
+          if [ -f inputs/voiceover.mp3 ]; then ARGS+=(--voice inputs/voiceover.mp3); fi
           python -m src.main "${ARGS[@]}"
+
+      - name: Render Blender 3D cinematic
+        if: inputs.visual_engine != 'documentary_2d'
+        run: |
+          mkdir -p output work
+          blender --background --python blender/render_3d.py -- --script inputs/script.json --style "${{ inputs.visual_engine }}" --out output/documentary.mp4
 
       - name: Verify final MP4
         run: |
