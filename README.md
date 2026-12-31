@@ -61,6 +61,20 @@ AI-Documentary-Maker/
    `credits.txt` का टेक्स्ट YouTube description में चिपकाएँ (CC BY/BY-SA के लिए ज़रूरी)।
    समय: 2–3 मिनट के वीडियो में लगभग 10–20 मिनट।
 
+## 🧊 Blender 3D mode (new)
+
+Open **Actions → AI Documentary Maker → Run workflow** and select **visual_engine**:
+
+| Option | Output |
+|---|---|
+| `documentary_2d` | Existing photo-based documentary renderer (default) |
+| `animated_3d` | Colorful stylized procedural 3D cinematic scenes |
+| `historical_3d` | Fortress / battlefield-inspired procedural 3D scenes |
+
+The Blender renderer is in `blender/render_3d.py`. It creates original low-poly environments, generic animated figures, 3D titles, lighting and camera movement, then exports an MP4. It can add `inputs/voiceover.mp3` when present.
+
+**Important limitation:** this is a free procedural 3D renderer, not a text-to-3D AI model generator. It does not yet create custom animals, detailed human likenesses, lip-sync or character-specific acting from a prompt. For those, you need suitable 3D character models and a rig/animation pipeline. Use a short script first to test the new modes.
+
 ## 🎯 Reference Video Style Matching
 Run workflow करते समय **reference_url** में किसी YouTube documentary का लिंक डालें। सिस्टम उसे सिर्फ़ *विश्लेषण* के लिए (कम रिज़ॉल्यूशन में) उतारकर मापता है और फिर हटा देता है:
 
