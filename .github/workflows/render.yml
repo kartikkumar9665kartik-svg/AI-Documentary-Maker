@@ -65,7 +65,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra blender
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra blender python3-numpy
 
       - name: Install Python dependencies
         run: |
@@ -90,11 +90,6 @@ jobs:
           python tools/download_3d_assets.py
           find assets/3d -maxdepth 1 -type f -name '*.glb' -printf '%f %k KB\\n'
 
-      - name: Install NumPy for Blender GLB importer
-        if: inputs.visual_engine != 'documentary_2d'
-        run: |
-          blender --background --python-expr "import ensurepip; ensurepip.bootstrap()"
-          blender --background --python-expr "import os,sys; os.system(sys.executable + ' -m pip install --user numpy')"
       - name: Render Blender 3D cinematic
         if: inputs.visual_engine != 'documentary_2d'
         run: |
