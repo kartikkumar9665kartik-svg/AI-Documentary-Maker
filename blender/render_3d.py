@@ -116,8 +116,9 @@ def make_scene(index, spec, style, total_scenes):
     for fc in cam.animation_data.action.fcurves:
         for kp in fc.keyframe_points: kp.interpolation="BEZIER"
     sc=bpy.context.scene
-    sc.render.engine="BLENDER_EEVEE_NEXT" if hasattr(sc,"eevee") else "BLENDER_EEVEE"
-    sc.eevee.taa_render_samples=32 if hasattr(sc,"eevee") else 16
+    engine_ids=[item.identifier for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+    sc.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engine_ids else "BLENDER_EEVEE"
+    # Keep defaults for Eevee sampling so the script works across Blender 3.x and 4.x.
     sc.render.resolution_x=1920; sc.render.resolution_y=1080; sc.render.resolution_percentage=100
     sc.render.fps=30; sc.world.color=(0.025,0.025,0.025)
     sc.view_settings.view_transform="AgX"
