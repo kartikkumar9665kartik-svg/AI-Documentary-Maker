@@ -113,8 +113,6 @@ def make_scene(index, spec, style, total_scenes):
     # Smooth cinematic push-in and lateral drift.
     cam.location=(-1.0,-18,8.2); point_camera(cam,(0,2,2.5)); cam.keyframe_insert(data_path="location",frame=1)
     cam.location=(1.0,-14,7.2); point_camera(cam,(0,2.5,2.4)); cam.keyframe_insert(data_path="location",frame=90)
-    for fc in cam.animation_data.action.fcurves:
-        for kp in fc.keyframe_points: kp.interpolation="BEZIER"
     sc=bpy.context.scene
     engine_ids=[item.identifier for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
     sc.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engine_ids else "BLENDER_EEVEE"
