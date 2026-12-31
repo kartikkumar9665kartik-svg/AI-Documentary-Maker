@@ -65,7 +65,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra blender python3-numpy
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra blender python3-numpy libegl1 libgl1 libxrender1 libxi6 libxkbcommon0 libsm6 libxext6 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxxf86vm1 xvfb
 
       - name: Install Python dependencies
         run: |
@@ -94,7 +94,7 @@ jobs:
         if: inputs.visual_engine != 'documentary_2d'
         run: |
           mkdir -p output work
-          blender --background --python blender/render_3d.py -- --script inputs/script.json --style "${{ inputs.visual_engine }}" --out output/documentary.mp4
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 blender --background --python blender/render_3d.py -- --script inputs/script.json --style "${{ inputs.visual_engine }}" --out output/documentary.mp4
 
       - name: Verify final MP4
         run: |
