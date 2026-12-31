@@ -104,9 +104,76 @@ def add_real_assets(spec, historical):
     if "stone castle" in words:
         import_glb_asset("stone_castle.glb",(0,4.0,0),0.8)
 
+def make_emergency_scene(index, spec):
+    clear_scene()
+    floor=mat("Warm studio floor",(0.16,0.20,0.24))
+    dark=mat("Deep blue",(0.035,0.075,0.13))
+    paper=mat("Aged newspaper",(0.88,0.80,0.61))
+    ink=mat("Ink",(0.055,0.065,0.075))
+    brass=mat("Radio brass",(0.52,0.31,0.12),0.55,0.3)
+    red=mat("Headline red",(0.68,0.08,0.055))
+    cream=mat("Cream",(0.93,0.85,0.68))
+    cube("Stage",(0,0,-0.5),(24,18,0.8),floor)
+    words=" ".join(str(spec.get(k,"")) for k in ("caption","title","narration","query")).lower()
+    # Build a period-appropriate object for each chapter; no medieval assets.
+    if any(w in words for w in ("अखबार","press","censor","headline","खबर","newspaper")):
+        cube("Newspaper",(0,0,1.1),(7.2,4.8,0.16),paper,0.08)
+        cube("Headline band",(0,1.35,1.2),(6.6,0.85,0.06),red,0.02)
+        text_obj("AAPATKAL LAGU",( -2.9,1.16,1.27),0.48,cream)
+        for j in range(5): cube("Printed column",( -2.5+j*1.2,-0.15,1.22),(0.75,1.6,0.04),ink,0.01)
+    elif any(w in words for w in ("रेडियो","radio","रात","25 जून","आधी रात")):
+        cube("Vintage radio body",(0,0,1.6),(4.8,2.0,2.3),brass,0.22)
+        cube("Radio front",(0,-1.03,1.6),(4.2,0.08,1.8),dark,0.08)
+        for j in range(7): cylinder("Radio grille",( -1.5+j*0.48,-1.10,1.65),0.11,0.08,cream,rotation=(math.pi/2,0,0),vertices=16)
+        cylinder("Radio tuning dial",(1.45,-1.13,1.65),0.42,0.1,cream,rotation=(math.pi/2,0,0),vertices=32)
+    elif any(w in words for w in ("अदालत","हाई कोर्ट","court","इलाहाबाद","चुनाव")):
+        for j in range(5):
+            cube("Court pillar",( -4+j*2,-0.1,2.2),(0.65,1.0,4.4),cream,0.08)
+        cube("Court roof",(0,0,4.6),(11,2,0.6),brass,0.1)
+        cube("Court steps",(0,-2,0.3),(8,2,0.6),paper,0.08)
+    elif any(w in words for w in ("गिरफ्तारी","जेल","leaders","arrest","पाबंदी","आज़ादी","स्वतंत्रता")):
+        for x in (-2.4,-1.2,0,1.2,2.4):
+            cylinder("Prison bar",(x,0,2.2),0.07,4.8,brass,vertices=12)
+        cube("Prison crossbar",(0,0,2.2),(5.2,0.18,0.18),brass)
+    elif any(w in words for w in ("राष्ट्रपति","भवन","संसद","parliament","सरकार","प्रधानमंत्री","इंदिरा")):
+        cube("Government building",(0,0,1.8),(8,3.0,3.6),cream,0.1)
+        for x in (-3,-1.5,0,1.5,3):
+            cylinder("Building column",(x,-1.6,2.0),0.22,3.5,brass,vertices=20)
+        cylinder("Dome",(0,0,3.9),1.5,1.1,brass,vertices=32)
+    elif any(w in words for w in ("रैली","विरोध","आंदोलन","protest","जनता","चुनाव")):
+        for j in range(9):
+            x=-5+j*1.25
+            ico("Crowd head",(x,-0.4+(j%2)*0.5,2.4),(0.28,0.28,0.3),cream,2)
+            cube("Crowd body",(x,-0.4+(j%2)*0.5,1.45),(0.55,0.4,1.5),dark,0.08)
+        for j in range(3): cube("Placard",( -3+j*3,-0.8,3.5),(1.8,0.12,1.0),paper,0.04)
+    else:
+        # Neutral 1970s archive desk / calendar for transition chapters.
+        cube("Archive desk",(0,0,0.8),(7,3.2,0.35),brass,0.1)
+        cube("Archive folder",(0,0,1.05),(4.2,2.4,0.12),paper,0.05)
+        for j in range(4): cube("Document line",(-1.3,-0.6+j*0.38,1.14),(2.6,0.035,0.02),ink)
+    title=(spec.get("caption") or spec.get("title") or spec.get("narration") or "EMERGENCY 1975")
+    title=" ".join(str(title).split())[:65].upper()
+    text_obj(title,(-7.0,-3.6,5.0),0.48,cream)
+    bpy.ops.object.light_add(type="AREA",location=(-5,-7,11)); key=bpy.context.object; key.data.energy=1800; key.data.shape="DISK"; key.data.size=8
+    bpy.ops.object.light_add(type="AREA",location=(7,2,7)); fill=bpy.context.object; fill.data.energy=900; fill.data.color=(0.45,0.62,1.0); fill.data.size=7
+    bpy.ops.object.camera_add(location=(0,-16,7)); cam=bpy.context.object; point_camera(cam,(0,0,1.8)); bpy.context.scene.camera=cam
+    cam.data.lens=42
+    cam.location=(-1.0,-17,7.5); point_camera(cam,(0,0,1.8)); cam.keyframe_insert(data_path="location",frame=1)
+    cam.location=(1.0,-13,6.8); point_camera(cam,(0,0,1.8)); cam.keyframe_insert(data_path="location",frame=90)
+    sc=bpy.context.scene
+    sc.render.engine="CYCLES"; sc.cycles.device="CPU"; sc.cycles.samples=8
+    sc.render.use_file_extension=True
+    sc.render.resolution_x=1920; sc.render.resolution_y=1080; sc.render.resolution_percentage=100
+    sc.render.fps=30; sc.world.color=(0.025,0.025,0.025)
+    sc.view_settings.view_transform="AgX"
+    sc.frame_start=1; sc.frame_end=90
+    return sc
+
 def make_scene(index, spec, style, total_scenes):
     clear_scene()
     historical=style=="historical_3d"
+    if historical:
+        return make_emergency_scene(index,spec)
     # Warm, colorful stylized palette; historical scenes use stone/bronze, not monochrome.
     ground=mat("Ground",(0.12,0.19,0.22) if historical else (0.10,0.28,0.24))
     stone=mat("Stone",(0.38,0.34,0.27) if historical else (0.34,0.25,0.42))
