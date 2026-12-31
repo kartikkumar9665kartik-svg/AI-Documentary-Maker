@@ -110,6 +110,6 @@ jobs:
             output/documentary.mp4
             output/credits.txt
             output/subtitles.ass
-            output/style_profile.json
+            output/style_profile.json\n            assets/3d/manifest.json
           if-no-files-found: warn
           retention-days: 7
