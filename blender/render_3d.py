@@ -61,6 +61,49 @@ def make_character(x,y,body,accent,idx):
     ico("Shoulder",(x-0.43,y,1.68),(0.22,0.25,0.24),accent,1)
     return
 
+
+def import_glb_asset(filename, location, scale=1.0, rotation_z=0.0):
+    path=os.path.abspath(os.path.join("assets","3d",filename))
+    if not os.path.isfile(path):
+        return False
+    before=set(bpy.data.objects)
+    try:
+        bpy.ops.import_scene.gltf(filepath=path)
+        imported=[o for o in bpy.data.objects if o not in before]
+        if not imported:
+            return False
+        # Imported GLB scene objects are grouped by their original transforms.
+        root=bpy.data.objects.new("AssetRoot_"+filename,None)
+        bpy.context.collection.objects.link(root)
+        for ob in imported:
+            world=ob.matrix_world.copy()
+            ob.parent=root
+            ob.matrix_world=world
+        root.location=location
+        root.rotation_euler[2]=rotation_z
+        root.scale=(scale,scale,scale)
+        return True
+    except Exception as exc:
+        print("ASSET_IMPORT_WARNING",filename,str(exc))
+        return False
+
+def add_real_assets(spec, historical):
+    words=" ".join(str(spec.get(k,"")) for k in ("narration","caption","title","query")).lower()
+    # Place downloaded, textured GLB assets into the scene when the narration calls for them.
+    if any(w in words for w in ("horse","cavalry","घोड़ा","घुड़","सवार")):
+        import_glb_asset("horse.glb",(3.2,-0.8,0),0.9,math.radians(90))
+    if any(w in words for w in ("village","गाँव","गांव","शहर","town")):
+        import_glb_asset("village.glb",(-5.2,2.0,0),0.75)
+    if any(w in words for w in ("castle","fort","fortress","किला","महल","दुर्ग","किले")) or historical:
+        import_glb_asset("castle_fortress.glb",(0,3.2,0),1.25)
+    if any(w in words for w in ("archer","तीरंदाज","धनुष")):
+        import_glb_asset("archer.glb",(-2.4,-0.5,0),0.9)
+    elif any(w in words for w in ("guard","soldier","warrior","army","battle","युद्ध","सैनिक","सेना","लड़ाई")):
+        import_glb_asset("town_guard.glb",(-2.4,-0.5,0),0.9)
+        import_glb_asset("knight.glb",(2.3,-0.8,0),0.9,math.radians(180))
+    if "stone castle" in words:
+        import_glb_asset("stone_castle.glb",(0,4.0,0),0.8)
+
 def make_scene(index, spec, style, total_scenes):
     clear_scene()
     historical=style=="historical_3d"
@@ -95,7 +138,7 @@ def make_scene(index, spec, style, total_scenes):
             ob.keyframe_insert(data_path="location",frame=1)
             ob.location.z += 0.16
             ob.keyframe_insert(data_path="location",frame=90)
-    # Spears/flags and environmental details.
+    add_real_assets(spec,historical)\n    # Spears/flags and environmental details.
     for j in range(3):
         x=-3+j*3
         cylinder("Banner pole",(x,-0.2,3.1),0.055,5.8,trim,vertices=8)
