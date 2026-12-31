@@ -138,7 +138,8 @@ def make_scene(index, spec, style, total_scenes):
             ob.keyframe_insert(data_path="location",frame=1)
             ob.location.z += 0.16
             ob.keyframe_insert(data_path="location",frame=90)
-    add_real_assets(spec,historical)\n    # Spears/flags and environmental details.
+    add_real_assets(spec,historical)
+    # Spears/flags and environmental details.
     for j in range(3):
         x=-3+j*3
         cylinder("Banner pole",(x,-0.2,3.1),0.055,5.8,trim,vertices=8)
