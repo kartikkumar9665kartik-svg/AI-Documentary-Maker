@@ -136,3 +136,8 @@ Run workflow करते समय **reference_url** में किसी You
 | सीन गलत जगह कट रहे हैं | `whisper_model = medium` चुनें, voice-over साफ़ रखें |
 | स्क्रीन पर हिंदी टेक्स्ट में बॉक्स | workflow में `fonts-noto-core` इंस्टॉल होता है; लॉग में "font" चेतावनी देखें |
 | Run फेल | Actions → run → लाल स्टेप का लॉग देखें |
+
+
+## AI anime video generation
+
+Optional Runway Dev / Kling API integration is available through the `ai_anime` workflow engine. Setup, API-key instructions, test settings, cost notes and current limitations: [AI_ANIME_SETUP.md](AI_ANIME_SETUP.md).
