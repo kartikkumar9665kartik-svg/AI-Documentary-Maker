@@ -1,0 +1,1 @@
+PASTE YOUR DOCUMENTARY SCRIPT HERE.\n\nYou can write Hindi or English. The workflow will split it into scenes automatically.\n
