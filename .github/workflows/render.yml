@@ -50,6 +50,12 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
+      - name: Convert plain-text script automatically
+        run: |
+          if [ -s inputs/script.txt ] && ! grep -q '^PASTE YOUR DOCUMENTARY SCRIPT HERE' inputs/script.txt; then
+            python src/script_to_json.py --input inputs/script.txt --output inputs/script.json
+          fi
+
       - name: Validate input files
         run: |
           test -f inputs/script.json || { echo "::error::inputs/script.json is missing"; exit 1; }
