@@ -1,106 +1,170 @@
 {
   "language": "hi",
+  "visual_style": "illustrated_2d",
   "subtitles": true,
+  "story_title": "Kalvan Ka Vachan",
+  "character_bible": {
+    "Raghu": "young Indian village man, lean build, short dark hair, expressive eyes, simple earthy kurta",
+    "Mohan": "young Indian village man, slightly stockier, expressive comic fearful face, simple village clothes",
+    "Dev_Singh": "elderly Indian mystic artisan, grey beard, deep-set eyes, traditional clothes",
+    "Bhairav": "17th-century Indian villager, rugged face, rough cotton clothes, carries a shovel",
+    "Malini": "17th-century Indian woman, traditional village clothing, expressive worried face",
+    "Arjun_Kalvan": "17th-century Indian man whose face closely resembles Raghu"
+  },
   "scenes": [
     {
       "kind": "photo",
-      "caption": "25 जून 1975 — दिल्ली",
-      "narration": "25 जून 1975 की रात… दिल्ली सो रही थी। लेकिन प्रधानमंत्री आवास में एक ऐसा फैसला लिया जा चुका था, जो पूरे देश की तस्वीर बदलने वाला था।"
+      "caption": "JUNGLE — AANKHON KA SAAYA",
+      "narration": "Andhera. Sannata. Ek lau kaanp rahi hai. Bhaari awaaz goonjti hai: \"Om Kaal Bhairavaya Namah...\" Aag bhadakti hai. Peeli roshni mein do anjaan aankhein ubharti hain.",
+      "query": "mysterious Indian forest at night oil lamp fire glowing eyes cinematic horror illustration",
+      "emotion": "fear, suspense",
+      "characters": [],
+      "duration": 8,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     },
     {
       "kind": "photo",
-      "caption": "प्रधानमंत्री इंदिरा गांधी",
-      "narration": "उस समय देश की प्रधानमंत्री थीं इंदिरा गांधी।"
+      "caption": "RAGHU AUR MOHAN",
+      "narration": "Mohan: \"Raghu, gaaye jungle ki taraf kyun dekh rahi hain?\" Raghu: \"Kyunki wahan kuch hai jo humein nahi dikhta.\" Mohan: \"Aur mujhe ye sunke ab wahan se bhi zyada yahan dar lag raha hai.\"",
+      "query": "two young Indian village men and cows at forest edge night anime horror illustration expressive faces",
+      "emotion": "nervous fear, uneasy humour",
+      "characters": [
+        "Raghu",
+        "Mohan"
+      ],
+      "duration": 10,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     },
     {
       "kind": "photo",
-      "caption": "1971 का चुनाव",
-      "narration": "कुछ साल पहले उन्होंने 1971 के चुनाव में बड़ी जीत हासिल की थी।"
+      "caption": "PAGDANDI PAR PAANCH SAAAYE",
+      "narration": "Door pagdandi par paanch saaye kaale kapdon mein ja rahe hain. Kandhe par kaale kapde mein lipta kuch hai. Mohan kehta hai: \"Arre, ye toh arthi lag rahi hai. Chal bhaag!\" Raghu: \"Ruk, ek minute...\" Peechhe wala aadmi rukta hai aur gardan dheere-dheere Raghu ki taraf ghumata hai.",
+      "query": "five shadowy black robed figures carrying shrouded bundle on narrow Indian jungle path, one turning head, cinematic anime horror",
+      "emotion": "terror, uncanny",
+      "characters": [
+        "Raghu",
+        "Mohan",
+        "Five shadows"
+      ],
+      "duration": 12,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     },
     {
       "kind": "photo",
-      "caption": "इलाहाबाद हाई कोर्ट",
-      "narration": "लेकिन 12 जून 1975 को इलाहाबाद हाई कोर्ट ने उनके 1971 के चुनाव को रद्द कर दिया।"
+      "caption": "LAL DHAAGA",
+      "narration": "Dono jhaadi ke peeche chhupte hain. Dobara dekhte hain toh pagdandi khaali hai. Zameen par ek laal dhaaga pada hai. Raghu: \"Uthaun?\" Mohan: \"Bhai, filmon mein jo dhaaga uthata hai wahi pehle marta hai. Mat chhoo!\"",
+      "query": "single red thread on muddy forest path night bushes moonlight anime cinematic close up",
+      "emotion": "suspense, nervous comedy",
+      "characters": [
+        "Raghu",
+        "Mohan"
+      ],
+      "duration": 9,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     },
     {
       "kind": "photo",
-      "caption": "कुर्सी पर संकट",
-      "narration": "अब उनकी प्रधानमंत्री की कुर्सी पर गंभीर संकट खड़ा हो गया था।"
+      "caption": "DEV SINGH KA SANDOOK",
+      "narration": "Dev Singh haar bana rahe the. Haath ruk jaate hain. Dev Singh: \"Kis disha mein dekha? Chhua toh nahi?\" Mohan: \"Baba, Raghu chhune hi wala tha, maine bacha liya!\" Dev Singh: \"Shabaash. Pehli baar tune akal ka kaam kiya.\"",
+      "query": "elderly Indian village mystic artisan making garland in dim warm hut, two young men enter, expressive anime faces",
+      "emotion": "serious concern then dry humour",
+      "characters": [
+        "Dev Singh",
+        "Raghu",
+        "Mohan"
+      ],
+      "duration": 10,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     },
     {
       "kind": "photo",
-      "caption": "विपक्ष का विरोध",
-      "narration": "विपक्ष इस्तीफे की मांग कर रहा था और देशभर में विरोध प्रदर्शन तेज हो रहे थे।"
+      "caption": "ARJUN KALVAN — 400 SAAL PURANI TASVEER",
+      "narration": "Sandook khulta hai. Andar purani tasveer: Arjun Kalvan. Uska chehra Raghu jaisa hai. Bilkul. Mohan: \"Raghu, tu 400 saal pehle bhi itna hi bura dikhta tha?\"",
+      "query": "old antique portrait of 17th century Indian man resembling present day village youth, wooden chest candlelight anime mystery",
+      "emotion": "shock, disbelief, comic reaction",
+      "characters": [
+        "Raghu",
+        "Mohan"
+      ],
+      "duration": 9,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     },
     {
       "kind": "photo",
-      "caption": "रामलीला मैदान — 25 जून",
-      "narration": "25 जून को जयप्रकाश नारायण की रैली में सरकार के खिलाफ आवाज और तेज हुई।"
+      "caption": "400 SAAL PEHLE — VANSHILA",
+      "narration": "Raat. Bhairav kudaal liye Vanshila ke peeche ja raha hai. Malini rokti hai: \"Mat jao! Dhara maa ne mana kiya hai!\" Bhairav: \"Tum har baat mein tokti ho.\" Malini: \"Bhaag jaana jab bhoot aaye. Khaana main nahi banaungi tab.\"",
+      "query": "17th century Indian village couple near ancient forest at night torchlight woman warning man with shovel anime period horror",
+      "emotion": "argument, worried affection",
+      "characters": [
+        "Bhairav",
+        "Malini"
+      ],
+      "duration": 12,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     },
     {
       "kind": "photo",
-      "caption": "आधी रात का फैसला",
-      "narration": "और उसी रात एक ऐतिहासिक फैसला लिया गया।"
+      "caption": "MITTI KE NEECHE KYA HAI?",
+      "narration": "Bhairav mitti hataata hai. Jungle ke saare panchhi ek saath cheekh uthte hain. Phir sannata. Zameen ke neeche se dhap... dhap... dhap... Kisi bahut bade ki saans sunai deti hai. Mashaal bujh jaati hai.",
+      "query": "man digging forbidden ancient forest mound with shovel torch suddenly extinguished supernatural horror anime dramatic lighting",
+      "emotion": "panic, dread",
+      "characters": [
+        "Bhairav"
+      ],
+      "duration": 10,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     },
     {
       "kind": "photo",
-      "caption": "राष्ट्रपति भवन",
-      "narration": "राष्ट्रपति फखरुद्दीन अली अहमद ने प्रधानमंत्री की सलाह पर आपातकाल की घोषणा पर हस्ताक्षर किए।"
+      "caption": "KALVAN KA VACHAN TOOT GAYA",
+      "narration": "Bhairav: \"Koi hai? Bhai, main chala jaata hoon, sorry, galat pata tha...\" Andhere mein bhaari awaaz: \"Kalvan ka vachan toot gaya.\"",
+      "query": "terrified man alone in pitch dark ancient Indian forest giant unseen presence glowing mist anime horror",
+      "emotion": "absolute terror",
+      "characters": [
+        "Bhairav",
+        "Unseen presence"
+      ],
+      "duration": 8,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     },
     {
       "kind": "photo",
-      "caption": "26 जून 1975",
-      "narration": "अगली सुबह देश को बताया गया—भारत में Emergency लागू हो चुकी थी।"
+      "caption": "PAANCH MASHALEIN — PAANCH GUMSHUDA",
+      "narration": "Subah. Vanshila ke saamne paanch mashaalein jal rahi hain. Bhairav, Arjun, Dhara—koi nahi. Bas ek laal dhaaga.",
+      "query": "five burning torches at dawn outside ancient Indian forest shrine no people red thread on earth anime cinematic",
+      "emotion": "ominous aftermath",
+      "characters": [],
+      "duration": 7,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     },
     {
       "kind": "photo",
-      "caption": "विपक्षी नेताओं की गिरफ्तारी",
-      "narration": "इसके बाद विपक्ष के कई बड़े नेताओं को गिरफ्तार कर लिया गया।"
-    },
-    {
-      "kind": "photo",
-      "caption": "अखबारों पर सेंसरशिप",
-      "narration": "अखबारों पर सेंसरशिप लगा दी गई। खबरों और सरकार की आलोचना पर पाबंदियां बढ़ गईं।"
-    },
-    {
-      "kind": "photo",
-      "caption": "खामोश प्रेस",
-      "narration": "जिस प्रेस को जनता की आवाज माना जाता था, उस पर अब सरकारी दबाव था।"
-    },
-    {
-      "kind": "photo",
-      "caption": "नागरिक आज़ादी पर पाबंदी",
-      "narration": "लोगों की कई मौलिक स्वतंत्रताओं पर गंभीर पाबंदियां लग गईं।"
-    },
-    {
-      "kind": "photo",
-      "caption": "जबरन नसबंदी के आरोप",
-      "narration": "इस दौर में जबरन नसबंदी और सरकारी दबाव की कई शिकायतें सामने आईं।"
-    },
-    {
-      "kind": "photo",
-      "caption": "तुर्कमान गेट",
-      "narration": "दिल्ली में झुग्गी-बस्तियां हटाने की कार्रवाई ने भी लोगों को गहरे प्रभावित किया।"
-    },
-    {
-      "kind": "photo",
-      "caption": "42वां संविधान संशोधन",
-      "narration": "1976 में 42वां संविधान संशोधन हुआ, जिसने संविधान में बड़े बदलाव किए।"
-    },
-    {
-      "kind": "photo",
-      "caption": "जनवरी 1977 — चुनाव का ऐलान",
-      "narration": "जनवरी 1977 में इंदिरा गांधी ने लोकसभा चुनाव कराने का ऐलान किया।"
-    },
-    {
-      "kind": "photo",
-      "caption": "मार्च 1977 — जनता का फैसला",
-      "narration": "चुनाव में कांग्रेस को बड़ा झटका लगा। इंदिरा गांधी खुद रायबरेली से हार गईं।"
-    },
-    {
-      "kind": "photo",
-      "caption": "21 मार्च 1977 — Emergency समाप्त",
-      "narration": "21 मार्च 1977 को Emergency खत्म हो गई। सवाल आज भी कायम है—क्या यह देश को बचाने के लिए थी, या सत्ता बचाने के लिए?"
+      "caption": "WO KISE DHOONDH RAHE HAIN?",
+      "narration": "Dev Singh: \"Us raat paanch gaye the. Aur aaj bhi paanch hi hain. Par wo laut nahi rahe... wo kisi ko dhoondh rahe hain.\" Raghu: \"Kise?\" Dev Singh Raghu ko dekhta hai, phir tasveer ko. Mohan dheere se peeche hatta hai: \"Main toh bas gaaye chara raha tha...\" Bahar se dhol: dhap... dhap... dhap... Darwaze par dastak hoti hai.",
+      "query": "elderly Indian mystic staring at young man resembling old portrait inside hut, frightened friend backing away, ominous door, anime horror cliffhanger",
+      "emotion": "revelation, dread, comic fear",
+      "characters": [
+        "Dev Singh",
+        "Raghu",
+        "Mohan"
+      ],
+      "duration": 14,
+      "illustrated_2d": true,
+      "motion": "zoom_in"
     }
-  ]
+  ],
+  "music": {
+    "mood": "suspense",
+    "volume": 0.16
+  }
 }
