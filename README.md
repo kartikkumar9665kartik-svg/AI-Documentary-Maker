@@ -17,6 +17,7 @@ Script + Voice-over दो → GitHub Actions अपने-आप **1080p Docume
 | 10 | Cinematic music | कोड से बना dark/epic/sad म्यूज़िक, या `assets/music/` में अपना |
 | 11 | Auto subtitles (हिंदी) | Whisper से टाइमिंग + आपकी script का सही टेक्स्ट |
 | 12 | Documentary color grading | documentary / sepia / bw |
+| 13 | Basic 2D character acting | Procedural pose, arm/leg movement, blink and expression overlays; not full anime video generation |
 | 13 | Film grain, glitch, transitions | fade, dip, flash, glitch, whip, cut |
 | 14 | Voice + music mixing | आवाज़ के नीचे म्यूज़िक अपने-आप धीमा (ducking) + loudness -14 LUFS |
 | 15 | Export | H.264 MP4 + AAC, 1080p/30fps |
@@ -73,7 +74,9 @@ Open **Actions → AI Documentary Maker → Run workflow** and select **visual_e
 
 The Blender renderer is in `blender/render_3d.py`. Before rendering, `tools/download_3d_assets.py` downloads a starter library of real textured GLB models into `assets/3d/`: knights, an archer, a town guard, castles, a village and a saddled horse. Blender imports these models into matching scenes and renders the result with real 3D geometry, lighting and camera movement. The downloads are CC0 1.0 and the generated `assets/3d/manifest.json` records their sources and download status. Binary models are fetched during Actions runs rather than committed to Git, keeping the repository small.
 
-**Important limitation:** the starter GLB pack contains a mix of static and animated-ready models; the current renderer imports them as scene assets but does not yet retarget character animations, create facial acting/lip-sync, or generate custom likenesses from prompts. This is real Blender 3D rendering with reusable model assets, not a text-to-3D AI generator. Start with a short script to test the modes.
+**Important limitation:** the starter GLB pack contains a mix of static and animated-ready models; the current renderer imports them as scene assets but does not yet retarget character animations, create facial acting/lip-sync, or generate custom likenesses from prompts. This is real Blender 3D rendering with reusable model assets, not a text-to-3D AI generator.
+
+**2D character limitation:** the current `character_animation.py` is a procedural fallback rig. It can add repeated body motion, arm/leg pose changes, blinking and simple mouth movement, but it is not studio anime animation, not phoneme-accurate lip-sync, and does not generate anime key art. For genuinely fluid anime footage and accurate dialogue lip-sync, an external AI video/animation model or manually authored rigged artwork is still required; no such provider is connected in this repository yet. Start with a short script to test the modes.
 
 ## 🎯 Reference Video Style Matching
 Run workflow करते समय **reference_url** में किसी YouTube documentary का लिंक डालें। सिस्टम उसे सिर्फ़ *विश्लेषण* के लिए (कम रिज़ॉल्यूशन में) उतारकर मापता है और फिर हटा देता है:
