@@ -1,7 +1,7 @@
 """Timeline -> frames -> FFmpeg (video + mixed audio + burned subtitles) -> 1080p MP4."""
 import math, os, subprocess, time
 import numpy as np
-from . import config as C, fx
+from . import config as C, fx, character_animation
 
 
 def render(scenes, overlays, specs, bounds, total, grade_style, audio_wav, ass_path, out_mp4, recipe=None):
@@ -25,7 +25,8 @@ def render(scenes, overlays, specs, bounds, total, grade_style, audio_wav, ass_p
 
     def get(i, g):
         t = max(0.0, g - starts[i])
-        return overlays[i].apply(scenes[i].frame(t), t)
+        frame = overlays[i].apply(scenes[i].frame(t), t)
+        return character_animation.draw(frame, specs[i], t)
 
     nframes = int(math.ceil(total * C.FPS))
     cur, t0 = 0, time.time()
