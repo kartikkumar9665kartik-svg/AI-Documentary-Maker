@@ -109,7 +109,7 @@ jobs:
           python -m src.main "${ARGS[@]}"
 
       - name: Download free CC0 3D assets
-        if: inputs.visual_engine != 'documentary_2d'
+        if: inputs.visual_engine == 'animated_3d' || inputs.visual_engine == 'historical_3d'
         run: |
           python tools/download_3d_assets.py
           find assets/3d -maxdepth 1 -type f -name '*.glb' -printf '%f %k KB\\n'
