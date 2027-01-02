@@ -33,6 +33,24 @@ on:
           - documentary_2d
           - animated_3d
           - historical_3d
+          - ai_anime
+      ai_model:
+        description: "AI video model (paid API)"
+        required: true
+        default: "kling_4_flash"
+        type: choice
+        options:
+          - kling_4_flash
+          - kling_4
+      ai_clip_seconds:
+        description: "AI generated seconds per scene"
+        required: true
+        default: "5"
+        type: choice
+        options:
+          - "5"
+          - "8"
+          - "10"
 
 permissions:
   contents: read
@@ -101,6 +119,15 @@ jobs:
         run: |
           mkdir -p output work
           xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 blender --background --python blender/render_3d.py -- --script inputs/script.json --style "${{ inputs.visual_engine }}" --out output/documentary.mp4
+
+      - name: Render AI anime documentary with Runway
+        if: inputs.visual_engine == 'ai_anime'
+        env:
+          RUNWAYML_API_SECRET: ${{ secrets.RUNWAYML_API_SECRET }}
+          AI_MODEL: ${{ inputs.ai_model }}
+          AI_CLIP_SECONDS: ${{ inputs.ai_clip_seconds }}
+        run: |
+          python -m src.ai_anime --script inputs/script.json --out output/documentary.mp4 --model "$AI_MODEL" --duration "$AI_CLIP_SECONDS"
 
       - name: Verify final MP4
         run: |
