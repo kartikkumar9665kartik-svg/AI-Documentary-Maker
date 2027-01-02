@@ -6,7 +6,7 @@ on:
       quality:
         description: "Render quality"
         required: true
-        default: "final"
+        default: "draft"
         type: choice
         options:
           - draft
