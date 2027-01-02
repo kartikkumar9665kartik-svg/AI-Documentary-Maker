@@ -99,6 +99,9 @@ def _character(im, name, x, y, s, t, emotion, action, idx, speaking=False):
         cv2.ellipse(im,(x,my),(int(13*s),int(6*s)),0,10,170,dark,th,cv2.LINE_AA)
 
 def draw(frame, spec, t):
+    # Disabled by default: this fallback is only for rough blocking, not anime-quality output.
+    if not spec.get("procedural_character_overlay", False):
+        return frame
     names = spec.get("characters") or []
     if not names:
         return frame
