@@ -78,6 +78,10 @@ The Blender renderer is in `blender/render_3d.py`. Before rendering, `tools/down
 
 **2D character limitation:** the current `character_animation.py` is a procedural fallback rig. It can add repeated body motion, arm/leg pose changes, blinking and simple mouth movement, but it is not studio anime animation, not phoneme-accurate lip-sync, and does not generate anime key art. For genuinely fluid anime footage and accurate dialogue lip-sync, an external AI video/animation model or manually authored rigged artwork is still required; no such provider is connected in this repository yet. Start with a short script to test the modes.
 
+## 🎨 Genuine anime 2D animation — important
+
+The default renderer is still a documentary editor, not an anime video generator. The rough procedural character overlay is now **off by default** so it does not draw primitive cartoon figures over scenes. For consistent anime characters, continuous body acting and accurate dialogue lip-sync, follow [ANIME_WORKFLOW.md](ANIME_WORKFLOW.md). That route needs either a documented AI video API plus a GitHub Actions secret/API credits, or prepared rigged transparent character artwork and backgrounds. No provider is currently connected, and free unlimited AI video generation is not promised.
+
 ## 🎯 Reference Video Style Matching
 Run workflow करते समय **reference_url** में किसी YouTube documentary का लिंक डालें। सिस्टम उसे सिर्फ़ *विश्लेषण* के लिए (कम रिज़ॉल्यूशन में) उतारकर मापता है और फिर हटा देता है:
 
