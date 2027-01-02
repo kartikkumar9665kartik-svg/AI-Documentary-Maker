@@ -35,7 +35,8 @@
       ],
       "duration": 10,
       "illustrated_2d": true,
-      "motion": "zoom_in"
+      "motion": "zoom_in",
+      "action": "gesture"
     },
     {
       "kind": "photo",
@@ -50,7 +51,8 @@
       ],
       "duration": 12,
       "illustrated_2d": true,
-      "motion": "zoom_in"
+      "motion": "zoom_in",
+      "action": "walk"
     },
     {
       "kind": "photo",
@@ -64,7 +66,8 @@
       ],
       "duration": 9,
       "illustrated_2d": true,
-      "motion": "zoom_in"
+      "motion": "zoom_in",
+      "action": "idle"
     },
     {
       "kind": "photo",
@@ -79,7 +82,8 @@
       ],
       "duration": 10,
       "illustrated_2d": true,
-      "motion": "zoom_in"
+      "motion": "zoom_in",
+      "action": "gesture"
     },
     {
       "kind": "photo",
@@ -93,7 +97,8 @@
       ],
       "duration": 9,
       "illustrated_2d": true,
-      "motion": "zoom_in"
+      "motion": "zoom_in",
+      "action": "idle"
     },
     {
       "kind": "photo",
@@ -107,7 +112,8 @@
       ],
       "duration": 12,
       "illustrated_2d": true,
-      "motion": "zoom_in"
+      "motion": "zoom_in",
+      "action": "walk"
     },
     {
       "kind": "photo",
@@ -120,7 +126,8 @@
       ],
       "duration": 10,
       "illustrated_2d": true,
-      "motion": "zoom_in"
+      "motion": "zoom_in",
+      "action": "run"
     },
     {
       "kind": "photo",
@@ -134,7 +141,8 @@
       ],
       "duration": 8,
       "illustrated_2d": true,
-      "motion": "zoom_in"
+      "motion": "zoom_in",
+      "action": "raise_hands"
     },
     {
       "kind": "photo",
@@ -160,7 +168,8 @@
       ],
       "duration": 14,
       "illustrated_2d": true,
-      "motion": "zoom_in"
+      "motion": "zoom_in",
+      "action": "gesture"
     }
   ],
   "music": {
